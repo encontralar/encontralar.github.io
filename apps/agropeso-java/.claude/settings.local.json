@@ -6,7 +6,8 @@
       "Bash(find:*)",
       "Bash(true)",
       "Bash(mv:*)",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "Bash(rm:*)"
     ],
     "deny": []
   }
