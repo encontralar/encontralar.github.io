@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PedidoController">
+    <children>
+        <Label layoutX="14.0" layoutY="14.0" prefHeight="17.0" prefWidth="205.0" text="Cadastro de Pedidos" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="14.0">
+            <font>
+                <Font size="20.0" />
+            </font>
+        </Label>
+      <SplitPane dividerPositions="0.47766323024054985" layoutX="5.0" layoutY="48.0" prefHeight="492.0" prefWidth="893.0">
+         <items>
+              <SplitPane dividerPositions="0.5085106382978724" layoutY="48.0" minWidth="800.0" orientation="VERTICAL" prefHeight="472.0" prefWidth="800.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="48.0">
+                  <items>
+                      <AnchorPane maxHeight="400.0" maxWidth="900.0" minHeight="200.0" minWidth="400.0" prefHeight="237.0" prefWidth="614.0">
+                          <children>
+                              <TableView fx:id="tbPedidos" layoutY="8.0" prefHeight="237.0" prefWidth="627.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                  <columns>
+                                      <TableColumn fx:id="colunaCodigoPedido" editable="false" maxWidth="60.0" prefWidth="50.0" text="Código" />
+                                      <TableColumn fx:id="colunaMarca" editable="false" maxWidth="200.0" minWidth="50.0" prefWidth="150.0" text="Marca" />
+                                      <TableColumn fx:id="colunaProcedencia" editable="false" maxWidth="200.0" minWidth="50.0" prefWidth="150.0" text="Procedência" />
+                                      <TableColumn fx:id="colunaDataProducao" editable="false" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="Data Produção" />
+                                      <TableColumn fx:id="colunaDataSaida" editable="false" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="Data Saída" />
+                                      <TableColumn fx:id="colunaQuantidadeReses" editable="false" maxWidth="80.0" minWidth="60.0" prefWidth="70.0" text="Qtde Reses" />
+                                  </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
+                              </TableView>
+                          </children>
+                      </AnchorPane>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="233.0" prefWidth="676.0">
+                          <children>
+                        <TableView fx:id="tbItemPedidos" layoutX="19.0" layoutY="15.0" prefHeight="240.0" prefWidth="800.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                          <columns>
+                            <TableColumn fx:id="colunaNumeroItem" editable="false" maxWidth="200.0" prefWidth="50.0" resizable="false" text="Item" />
+                            <TableColumn fx:id="colunaTipoCorte" maxWidth="600.0" prefWidth="300.0" text="Corte" />
+                              <TableColumn fx:id="colunaPeso" maxWidth="250.0" minWidth="100.0" prefWidth="150.0" text="Peso" />
+                              <TableColumn fx:id="colunaDataPesagem" maxWidth="200.0" minWidth="140.0" prefWidth="140.0" text="Data Pesagem" />
+                              <TableColumn fx:id="colunaTipoSexo" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" text="Sexo" />
+                          </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
+                        </TableView>
+                          </children>
+                      </AnchorPane>
+                  </items>
+              </SplitPane>
+            <AnchorPane prefHeight="472.0" prefWidth="433.0">
+               <children>
+                  <VBox layoutX="2.0" layoutY="16.0">
+                     <children>
+                        <Pane layoutX="7.0" layoutY="17.0" prefHeight="294.0" prefWidth="467.0">
+                           <children>
+                                    <Label layoutX="245.0" layoutY="54.0" text="Procedência" />
+                              <ComboBox fx:id="cbxListaProcedencia" layoutX="245.0" layoutY="71.0" prefHeight="25.0" prefWidth="219.0" />
+                                    <DatePicker fx:id="dateProducao" layoutX="1.0" layoutY="124.0" />
+                                    <DatePicker fx:id="dateSaida" layoutX="187.0" layoutY="124.0" prefHeight="25.0" prefWidth="180.0" />
+                              <Label layoutX="2.0" layoutY="160.0" text="Quantidade de Reses" />
+                              <Label layoutX="140.0" layoutY="158.0" text="Peso Médio" />
+                              <TextField fx:id="txfQuantidadeReses" layoutX="2.0" layoutY="176.0" prefHeight="25.0" prefWidth="127.0" />
+                              <ComboBox fx:id="cbxListaMarcas" layoutY="71.0" prefHeight="25.0" prefWidth="231.0" />
+                              <Label layoutX="307.0" layoutY="2.0" text="Lote" />
+                              <TextField fx:id="txfNumeroPedido" editable="false" layoutY="19.0" prefHeight="25.0" prefWidth="87.0" />
+                              <Label layoutX="279.0" layoutY="158.0" text="Peso Total" />
+                              <Label layoutY="54.0" text="Marca" />
+                              <TextField fx:id="txfPesoTotal" layoutX="279.0" layoutY="174.0" prefHeight="25.0" prefWidth="180.0" />
+                              <TextField fx:id="txfPesoMedio" layoutX="140.0" layoutY="174.0" prefHeight="25.0" prefWidth="127.0" />
+                                    <Label layoutX="1.0" layoutY="108.0" text="Data da Producão" />
+                              <TextField fx:id="txfLote" layoutX="307.0" layoutY="18.0" prefHeight="25.0" prefWidth="156.0" />
+                                    <Label layoutX="187.0" layoutY="107.0" text="Data da Saída" />
+                              <Label text="Código" />
+                              <TextField fx:id="txfStatusPedido" editable="false" layoutX="2.0" layoutY="226.0" prefHeight="25.0" prefWidth="459.0" />
+                              <Label layoutX="2.0" layoutY="210.0" text="Status Pedido" />
+                              <Label layoutX="98.0" layoutY="-1.0" text="Tipo de Animal" />
+                              <ComboBox fx:id="cbxListaTipoAnimal" layoutX="98.0" layoutY="18.0" prefHeight="25.0" prefWidth="198.0" />
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                        </Pane>
+                        <TitledPane prefHeight="113.0" prefWidth="467.0" text="Pedido">
+                           <content>
+                              <HBox alignment="TOP_CENTER" fillHeight="false" prefHeight="93.0" prefWidth="465.0" spacing="40.0">
+                                 <children>
+                                    <Button fx:id="btnAdicionarPedido" mnemonicParsing="false" prefHeight="45.0" prefWidth="80.0" text="Novo Pedido" textAlignment="CENTER" wrapText="true" />
+                                    <Button fx:id="btnAlterarPedido" mnemonicParsing="false" prefHeight="45.0" prefWidth="80.0" text="Alterar Pedido" textAlignment="CENTER" wrapText="true" />
+                                    <Button fx:id="btnFinalizarPedido" mnemonicParsing="false" prefHeight="45.0" prefWidth="80.0" text="Finalizar Pedido" textAlignment="CENTER" wrapText="true" />
+                                 </children>
+                              </HBox>
+                           </content>
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </TitledPane>
+                        <TitledPane animated="false" text="Pesagem">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                           <content>
+                              <HBox alignment="TOP_CENTER" fillHeight="false" spacing="40.0">
+                                 <children>
+                                    <Button fx:id="btnIniciarPesagem" layoutX="48.0" layoutY="39.0" mnemonicParsing="false" prefHeight="45.0" prefWidth="80.0" text="Iniciar Pesagem" textAlignment="CENTER" wrapText="true" />
+                                    <Button fx:id="btnPausarPesagem" mnemonicParsing="false" prefHeight="45.0" prefWidth="80.0" text="Pausar Pesagem" textAlignment="CENTER" wrapText="true" />
+                                    <Button fx:id="btnRelatorio" mnemonicParsing="false" prefHeight="45.0" prefWidth="80.0" text="Relatório" textAlignment="CENTER" wrapText="true" />
+                                 </children>
+                              </HBox>
+                           </content>
+                        </TitledPane>
+                     </children>
+                  </VBox>
+               </children>
+            </AnchorPane>
+         </items>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </SplitPane>
+    </children>
+</AnchorPane>

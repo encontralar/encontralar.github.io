@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.frmMainController">
+    <children>
+        <MenuBar>
+            <menus>
+                <Menu mnemonicParsing="false" text="Cadastro">
+                    <items>
+                        <MenuItem fx:id="menuItemCadastros" mnemonicParsing="false" onAction="#handleMenuCadastros" text="Geral" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Processos">
+                    <items>
+                        <MenuItem fx:id="menuItemControlePedidos" mnemonicParsing="false" onAction="#handleMenuPedidos" text="Controle de pedidos" />
+                  <MenuItem fx:id="menuItemControlePeso" mnemonicParsing="false" onAction="#handleMenuItemColetor" text="Controle de pesagem" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Logout">
+                    <items>
+                        <MenuItem fx:id="menuItemSair" mnemonicParsing="false" onAction="#btnSair" text="Sair" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+        <AnchorPane fx:id="anchorPane"  AnchorPane.topAnchor="20.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" />
+    </children>
+</VBox>

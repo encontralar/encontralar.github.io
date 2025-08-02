@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" AnchorPane.topAnchor="20.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" >
+    <children>
+        <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <tabs>
+                <Tab closable="false" text="Tipo de Animal"  >
+                    <fx:include fx:id="tipoAnimalTab"  source="frmAnimal.fxml"/>
+                </Tab>
+                <Tab closable="false" text="Marca">
+                    <fx:include fx:id="marcaTab"  source="frmMarca.fxml"/>
+                </Tab>
+                <Tab closable="false" text="Procedência">
+                    <fx:include fx:id="procedenciaTab"  source="frmProcedencia.fxml"/>
+                </Tab>
+                
+            </tabs>
+        </TabPane>
+    </children>
+</AnchorPane>
