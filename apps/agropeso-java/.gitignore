@@ -78,7 +78,7 @@ Drivers/
 MAFRICO*/
 VA/
 backu/
-Frigorifico/
+
 *.exe
 *.msi
 *.lbl

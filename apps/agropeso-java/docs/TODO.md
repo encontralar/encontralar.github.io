@@ -118,15 +118,43 @@
 ### 🔒 VULNERABILIDADES CORRIGIDAS (16/08/2025):
 
 #### CVE-2019-10086 e CVE-2014-0114 - Commons BeanUtils
-- **Problema**: commons-beanutils versão vulnerável (Score: 7.3)
-- **Solução**: ✅ Atualizado para versão 1.11.0 (não vulnerável)
-- **Detalhes**: Corrigido acesso não autorizado ao ClassLoader
+- **Problema**: commons-beanutils versão vulnerável 1.9.3 (Score: 7.3)
+- **Causa**: Dependência transitiva de JasperReports e Spring
+- **Solução**: ✅ MÚLTIPLAS CORREÇÕES APLICADAS:
+  1. **Dependência direta** atualizada para 1.11.0
+  2. **Exclusões explícitas** em JasperReports e Spring
+  3. **DependencyManagement** força versão segura globalmente
+  4. **JasperReports atualizado** para 6.21.3 (versão mais recente)
+
+#### Estratégia de Correção Implementada:
+```xml
+<!-- 1. Força versão segura globalmente -->
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>commons-beanutils</groupId>
+      <artifactId>commons-beanutils</artifactId>
+      <version>1.11.0</version>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+
+<!-- 2. Exclusões em dependências que puxam versão vulnerável -->
+<exclusions>
+  <exclusion>
+    <groupId>commons-beanutils</groupId>
+    <artifactId>commons-beanutils</artifactId>
+  </exclusion>
+</exclusions>
+```
 
 #### Dependências Atualizadas:
 - [x] `commons-beanutils` → 1.11.0 (corrige CVE-2019-10086, CVE-2014-0114)
+- [x] `jasperreports` → 6.21.3 (versão mais moderna e segura)
 - [x] `commons-dbcp` → `commons-dbcp2` 2.12.0 (versão mais moderna)
 - [x] `hibernate-core` → 5.6.15.Final (versão estável vs Beta)
 - [x] `junit` → 4.13.2 adicionado (para testes)
+- [x] **DependencyManagement** adicionado para controle de dependências transitivas
 
 ### 📋 PRÓXIMOS PASSOS RECOMENDADOS:
 
