@@ -125,5 +125,72 @@ public class BalancaSerial implements SerialPortEventListener {
      */
     public static String[] getPortasDisponiveis() {
         java.util.List<String> portas = new java.util.ArrayList<>();
-
-        @SuppressWarnings("unchecked\")\n        Enumeration<CommPortIdentifier> portEnum = CommPortIdentifier.getPortIdentifiers();\n        \n        while (portEnum.hasMoreElements()) {\n            CommPortIdentifier portId = portEnum.nextElement();\n            if (portId.getPortType() == CommPortIdentifier.PORT_SERIAL) {\n                portas.add(portId.getName());\n            }\n        }\n        \n        return portas.toArray(new String[0]);\n    }\n    \n    @Override\n    public void serialEvent(SerialPortEvent event) {\n        if (event.getEventType() == SerialPortEvent.DATA_AVAILABLE) {\n            try {\n                if (bufferedReader.ready()) {\n                    String linha = bufferedReader.readLine();\n                    if (linha != null && !linha.trim().isEmpty()) {\n                        processarDadosBalanca(linha.trim());\n                    }\n                }\n            } catch (IOException e) {\n                System.err.println(\"Erro ao ler dados da balança: \" + e.getMessage());\n                if (listener != null) {\n                    listener.onErroLeitura(\"Erro ao ler dados\");\n                }\n            }\n        }\n    }\n    \n    /**\n     * Processa dados recebidos da balança\n     */\n    private void processarDadosBalanca(String dados) {\n        try {\n            // Remover caracteres não numéricos exceto ponto e vírgula\n            String pesoStr = dados.replaceAll(\"[^0-9.,]\", \"\");\n            pesoStr = pesoStr.replace(\",\", \".\"); // Padronizar decimal\n            \n            if (!pesoStr.isEmpty()) {\n                double peso = Double.parseDouble(pesoStr);\n                \n                if (listener != null) {\n                    listener.onPesoRecebido(peso);\n                }\n            }\n            \n        } catch (NumberFormatException e) {\n            System.err.println(\"Erro ao converter peso: \" + dados);\n            if (listener != null) {\n                listener.onErroLeitura(\"Formato de peso inválido: \" + dados);\n            }\n        }\n    }\n    \n    // Getters e Setters\n    public String getPortaSerial() { return portaSerial; }\n    public void setPortaSerial(String portaSerial) { this.portaSerial = portaSerial; }\n    \n    public int getBaudRate() { return baudRate; }\n    public void setBaudRate(int baudRate) { this.baudRate = baudRate; }\n    \n    public boolean isConectado() { return conectado; }\n    \n    public void setListener(BalancaListener listener) { this.listener = listener; }\n}"
+        
+        @SuppressWarnings("unchecked")
+        Enumeration<CommPortIdentifier> portEnum = CommPortIdentifier.getPortIdentifiers();
+        
+        while (portEnum.hasMoreElements()) {
+            CommPortIdentifier portId = portEnum.nextElement();
+            if (portId.getPortType() == CommPortIdentifier.PORT_SERIAL) {
+                portas.add(portId.getName());
+            }
+        }
+        
+        return portas.toArray(new String[0]);
+    }
+    
+    @Override
+    public void serialEvent(SerialPortEvent event) {
+        if (event.getEventType() == SerialPortEvent.DATA_AVAILABLE) {
+            try {
+                if (bufferedReader.ready()) {
+                    String linha = bufferedReader.readLine();
+                    if (linha != null && !linha.trim().isEmpty()) {
+                        processarDadosBalanca(linha.trim());
+                    }
+                }
+            } catch (IOException e) {
+                System.err.println("Erro ao ler dados da balança: " + e.getMessage());
+                if (listener != null) {
+                    listener.onErroLeitura("Erro ao ler dados");
+                }
+            }
+        }
+    }
+    
+    /**
+     * Processa dados recebidos da balança
+     */
+    private void processarDadosBalanca(String dados) {
+        try {
+            // Remover caracteres não numéricos exceto ponto e vírgula
+            String pesoStr = dados.replaceAll("[^0-9.,]", "");
+            pesoStr = pesoStr.replace(",", "."); // Padronizar decimal
+            
+            if (!pesoStr.isEmpty()) {
+                double peso = Double.parseDouble(pesoStr);
+                
+                if (listener != null) {
+                    listener.onPesoRecebido(peso);
+                }
+            }
+            
+        } catch (NumberFormatException e) {
+            System.err.println("Erro ao converter peso: " + dados);
+            if (listener != null) {
+                listener.onErroLeitura("Formato de peso inválido: " + dados);
+            }
+        }
+    }
+    
+    // Getters e Setters
+    public String getPortaSerial() { return portaSerial; }
+    public void setPortaSerial(String portaSerial) { this.portaSerial = portaSerial; }
+    
+    public int getBaudRate() { return baudRate; }
+    public void setBaudRate(int baudRate) { this.baudRate = baudRate; }
+    
+    public boolean isConectado() { return conectado; }
+    
+    public void setListener(BalancaListener listener) { this.listener = listener; }
+}
