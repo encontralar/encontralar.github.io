@@ -112,8 +112,21 @@
 
 1. **Maven não instalado** - Necessário para build
 2. **Java 21 vs Java 8** - pom.xml configurado para Java 8, sistema tem Java 21
-3. **Dependências podem precisar atualização** - Versões antigas no pom.xml
+3. ~~**Dependências podem precisar atualização**~~ - ✅ CORRIGIDO
 4. **Testes de integração** - Dependem de banco PostgreSQL configurado
+
+### 🔒 VULNERABILIDADES CORRIGIDAS (16/08/2025):
+
+#### CVE-2019-10086 e CVE-2014-0114 - Commons BeanUtils
+- **Problema**: commons-beanutils versão vulnerável (Score: 7.3)
+- **Solução**: ✅ Atualizado para versão 1.11.0 (não vulnerável)
+- **Detalhes**: Corrigido acesso não autorizado ao ClassLoader
+
+#### Dependências Atualizadas:
+- [x] `commons-beanutils` → 1.11.0 (corrige CVE-2019-10086, CVE-2014-0114)
+- [x] `commons-dbcp` → `commons-dbcp2` 2.12.0 (versão mais moderna)
+- [x] `hibernate-core` → 5.6.15.Final (versão estável vs Beta)
+- [x] `junit` → 4.13.2 adicionado (para testes)
 
 ### 📋 PRÓXIMOS PASSOS RECOMENDADOS:
 
