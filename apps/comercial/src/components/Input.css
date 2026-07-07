@@ -1,0 +1,104 @@
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.input-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  line-height: 1.4;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--gray-400);
+  z-index: 1;
+  width: 1rem;
+  height: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  padding-left: calc(1rem + (var(--has-icon, 0) * 2rem));
+  border: 1px solid var(--gray-300);
+  border-radius: var(--border-radius);
+  font-size: 0.925rem;
+  transition: var(--transition);
+  background: white;
+  color: var(--gray-800);
+  line-height: 1.5;
+}
+
+.input-with-icon {
+  --has-icon: 1;
+  padding-left: 2.75rem;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary-400);
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+.input:disabled {
+  background: var(--gray-100);
+  color: var(--gray-500);
+  cursor: not-allowed;
+}
+
+.input-error {
+  border-color: var(--danger-400);
+  box-shadow: 0 0 0 3px var(--danger-100);
+}
+
+.input-error:focus {
+  border-color: var(--danger-500);
+  box-shadow: 0 0 0 3px var(--danger-100);
+}
+
+.input-message {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.input-helper {
+  color: var(--gray-500);
+}
+
+.input-error-message {
+  color: var(--danger-600);
+  font-weight: 500;
+}
+
+/* Textarea specific styles */
+.input[type="textarea"],
+.input[as="textarea"] {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+/* Select specific styles */
+.input[type="select"] {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}

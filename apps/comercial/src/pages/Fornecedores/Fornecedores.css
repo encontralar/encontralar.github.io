@@ -1,0 +1,33 @@
+.fornecedores {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.fornecedores-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fornecedores-header p {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.icon-btn {
+  padding: 0.4rem;
+  background: transparent;
+  color: var(--gray-500);
+  border-radius: 0.35rem;
+  font-size: 0.95rem;
+  transition: all 0.15s;
+}
+
+.icon-btn:hover { background: var(--gray-100); color: var(--primary); }
+.icon-btn.danger:hover { background: var(--danger-light); color: var(--danger); }
