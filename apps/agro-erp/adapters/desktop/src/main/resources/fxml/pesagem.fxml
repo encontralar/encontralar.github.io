@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mafrico.controllers.PesagemController"
+      spacing="10" prefWidth="600" prefHeight="400">
+   <children>
+      <Label text="Sistema de Pesagem - Mafrico" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+      <HBox spacing="10">
+         <Label text="Número do Animal:"/>
+         <TextField fx:id="numeroAnimalField" prefWidth="150"/>
+      </HBox>
+
+      <HBox spacing="10">
+         <Label text="Peso (kg):"/>
+         <TextField fx:id="pesoField" prefWidth="100"/>
+         <Button fx:id="capturarPesoButton" text="Capturar da Balança" onAction="#capturarPeso"/>
+      </HBox>
+
+      <HBox spacing="10">
+         <Label text="Lote:"/>
+         <ComboBox fx:id="loteComboBox" prefWidth="200"/>
+         <Button fx:id="gerenciarLotesButton" text="Gerenciar Lotes" onAction="#abrirGerenciarLotes"/>
+      </HBox>
+
+      <Button fx:id="salvarButton" text="Salvar Animal" onAction="#salvarAnimal" style="-fx-font-size: 14px;"/>
+
+      <Button fx:id="gerarRelatorioButton" text="Gerar Relatório" onAction="#gerarRelatorio" style="-fx-font-size: 14px;"/>
+
+      <TableView fx:id="animaisTable" prefHeight="200">
+         <columns>
+            <TableColumn fx:id="numeroColumn" text="Número" prefWidth="150"/>
+            <TableColumn fx:id="pesoColumn" text="Peso (kg)" prefWidth="100"/>
+         </columns>
+      </TableView>
+   </children>
+</VBox>

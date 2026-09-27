@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "incremental": false,
+    "rootDir": "."
+  },
+  "include": [
+    "domain/**/*.ts",
+    "ports/**/*.ts",
+    "application/**/*.ts"
+  ]
+}

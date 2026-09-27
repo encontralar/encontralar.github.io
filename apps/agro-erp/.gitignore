@@ -1,0 +1,40 @@
+# Flutter
+.dart_tool/
+.packages
+.pub/
+build/
+flutter_*.log
+
+# Android
+android/app/build/
+android/.gradle/
+
+# iOS
+ios/Pods/
+ios/.symlinks
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+
+# Windows
+windows/flutter/ephemeral/
+
+# Linux
+linux/flutter/ephemeral/
+
+# macOS
+macos/Flutter/ephemeral/
+
+# Web
+web/build/
+
+# IDE
+.vscode/
+.idea/
+
+# Large files and installers
+tools/installers/
+mafrico/versions/*/lib/
+
+# Other
+*.log
+*.tmp
