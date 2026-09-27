@@ -1,0 +1,55 @@
+.entregas {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.delivery-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.delivery-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: white;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--gray-200);
+}
+
+.stat-icon-inline {
+  font-size: 1.5rem;
+}
+
+.stat-icon-inline.blue { color: var(--primary); }
+.stat-icon-inline.orange { color: var(--warning); }
+.stat-icon-inline.green { color: var(--success); }
+
+.delivery-stat strong {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--gray-900);
+}
+
+.delivery-stat span {
+  font-size: 0.8rem;
+  color: var(--gray-500);
+}
+
+.delivery-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--warning-light);
+  border-radius: 0.5rem;
+  color: var(--warning);
+  font-size: 0.875rem;
+}
+
+.delivery-info p {
+  color: var(--gray-700);
+}
