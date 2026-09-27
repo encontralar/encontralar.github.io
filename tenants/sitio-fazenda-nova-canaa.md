@@ -17,6 +17,8 @@
 - Jaca
 - Limão
 - Gado
+  - Nelore mestiço com Zebu
+  - Girolando
 
 ## Sistemas
 
