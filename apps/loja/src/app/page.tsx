@@ -41,7 +41,7 @@ export default function Home() {
               <span className="texto-ouro font-marca">direto do sítio pra você.</span>
             </h1>
             <p className="text-sm lg:text-base text-white/70 mt-4 max-w-xl leading-relaxed">
-              Açaí batido no dia, cacau seco ao sol, frutas da colheita e castanhas selecionadas. Da Nova Canaã
+              Açaí batido no dia, cacau seco ao sol, frutas da colheita, castanhas selecionadas e leite fresco do nosso rebanho. Da Nova Canaã
               para a sua mesa em {TENANT.prazoEntrega}.
             </p>
 
@@ -109,7 +109,7 @@ export default function Home() {
         {/* Categorias */}
         <section className="mt-10">
           <Secao titulo="Do nosso sítio" subtitulo="Tudo produzido e colhido na Nova Canaã" href="/produtos/" acao="Ver produtos" />
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {CATEGORIAS.map((c) => (
               <Link
                 key={c.nome}

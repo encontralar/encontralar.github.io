@@ -5,7 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { ChevronLeft, Leaf, Calendar, Package, Truck, ShoppingBag, ShieldCheck } from "lucide-react";
 import { getProduto, PRODUTOS } from "@/lib/produtos";
 import { adicionar } from "@/lib/carrinho";
-import { brl } from "@/lib/format";
+import { brl, qtdUnidade } from "@/lib/format";
 import { TENANT } from "@/lib/tenant";
 import { ProdutoArte } from "@/components/ui/produto-arte";
 import { ProdutoCard } from "@/components/ui/produto-card";
@@ -84,7 +84,7 @@ function Detalhe() {
 
           <ul className="grid grid-cols-2 gap-3 mt-5 text-sm">
             <li className="flex items-center gap-2 text-cinza"><Calendar size={17} className="text-acai-600" />{produto.safra}</li>
-            <li className="flex items-center gap-2 text-cinza"><Package size={17} className="text-acai-600" />{produto.estoque} {produto.unidade} em estoque</li>
+            <li className="flex items-center gap-2 text-cinza"><Package size={17} className="text-acai-600" />{qtdUnidade(produto.estoque, produto.unidade)} em estoque</li>
             <li className="flex items-center gap-2 text-cinza"><Truck size={17} className="text-acai-600" />Entrega {TENANT.prazoEntrega}</li>
             <li className="flex items-center gap-2 text-cinza"><ShieldCheck size={17} className="text-acai-600" />Troca se chegar com problema</li>
           </ul>

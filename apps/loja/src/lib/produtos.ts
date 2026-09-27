@@ -1,4 +1,4 @@
-export type Categoria = "Açaí & Polpas" | "Cacau & Castanhas" | "Frutas";
+export type Categoria = "Açaí & Polpas" | "Cacau & Castanhas" | "Frutas" | "Leite";
 
 export interface Produto {
   id: string;
@@ -22,6 +22,7 @@ export const CATEGORIAS: { nome: Categoria; descricao: string }[] = [
   { nome: "Açaí & Polpas", descricao: "Polpas batidas e congeladas" },
   { nome: "Cacau & Castanhas", descricao: "Amêndoas, cacauí e castanha-do-amazonas" },
   { nome: "Frutas", descricao: "In natura, direto da colheita" },
+  { nome: "Leite", descricao: "Fresco, do nosso rebanho Girolando" },
 ];
 
 export const PRODUTOS: Produto[] = [
@@ -184,6 +185,37 @@ export const PRODUTOS: Produto[] = [
     descricao: "Castanha selecionada e seca. Disponível com casca; descascada sob encomenda.",
     safra: "Jan–abr",
     destaque: true,
+  },
+  {
+    id: "leite-litro",
+    nome: "Leite Fresco",
+    categoria: "Leite",
+    preco: 6,
+    unidade: "litro",
+    passo: 1,
+    estoque: 180,
+    emoji: "🥛",
+    tons: ["#34465E", "#A9BCCF"],
+    resumo: "Ordenhado de manhã, resfriado no tanque",
+    descricao:
+      "Leite do rebanho Girolando da Nova Canaã, ordenhado cedo e resfriado no tanque do sítio. Entregue gelado, em garrafa de 1 litro.",
+    safra: "Ano todo",
+    destaque: true,
+  },
+  {
+    id: "leite-galao",
+    nome: "Leite Fresco · Galão 5 L",
+    categoria: "Leite",
+    preco: 27,
+    unidade: "galão 5 L",
+    passo: 1,
+    estoque: 36,
+    emoji: "🥛",
+    tons: ["#1E2B3F", "#7F95AD"],
+    resumo: "Para padaria, café e sorveteria",
+    descricao:
+      "O mesmo leite fresco do Girolando, em galão de 5 litros para quem usa todo dia: padarias, cafés, sorveterias e famílias grandes.",
+    safra: "Ano todo",
   },
 ];
 

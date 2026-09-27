@@ -14,12 +14,15 @@ const POR_PRODUTO: Record<string, LucideIcon> = {
   jaca: TreePalm,
   limao: Citrus,
   castanha: Nut,
+  "leite-litro": Milk,
+  "leite-galao": Milk,
 };
 
 const POR_CATEGORIA: Record<Categoria, LucideIcon> = {
   "Açaí & Polpas": Grape,
   "Cacau & Castanhas": Bean,
   Frutas: Apple,
+  Leite: Milk,
 };
 
 export function IconeProduto({ id, size = 20, className }: { id: string; size?: number; className?: string }) {

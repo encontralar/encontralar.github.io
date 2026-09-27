@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import clsx from "clsx";
-import { Scale, MapPin, CalendarCheck, MessageCircle, Tag, Info, Camera, Search, Handshake, Truck } from "lucide-react";
+import Link from "next/link";
+import { Milk, ChevronRight, Scale, MapPin, CalendarCheck, MessageCircle, Tag, Info, Camera, Search, Handshake, Truck } from "lucide-react";
 import { LOTES, REFERENCIA, type Lote } from "@/lib/gado";
 import { ARROBA_KG, arrobas, brl, kg } from "@/lib/format";
 import { linkWhatsApp } from "@/lib/tenant";
@@ -167,6 +168,33 @@ export default function Gado() {
           </div>
         </div>
         <GaleriaGado />
+      </section>
+
+      <section className="px-4 sm:px-6 lg:px-12 mt-14">
+        <div className="relative isolate overflow-hidden rounded-3xl bg-noite text-white grid md:grid-cols-2">
+          <div className="p-6 sm:p-8 flex flex-col justify-center">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.25em] uppercase text-ouro-400">
+              <Milk size={14} /> Leite da Nova Canaã
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black mt-2">
+              Do nosso Girolando <span className="texto-ouro font-marca">direto pra sua mesa</span>
+            </h2>
+            <p className="text-sm text-white/70 mt-3 leading-relaxed max-w-md">
+              O rebanho Girolando também dá o leite fresco do sítio: ordenhado de manhã, resfriado no tanque e entregue gelado,
+              em litro ou galão de 5 L.
+            </p>
+            <Link
+              href="/produtos/?categoria=Leite"
+              className="mt-5 self-start bg-ouro-400 hover:bg-ouro-500 text-noite font-bold text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5"
+            >
+              Pedir leite <ChevronRight size={16} />
+            </Link>
+          </div>
+          <div className="relative min-h-[220px]">
+            <FotoGado nome="girolando-cerca" alt="Girolando da Nova Canaã" sizes="(min-width: 768px) 50vw, 100vw" className="absolute inset-0 w-full h-full" />
+            <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-noite via-noite/10 to-transparent" />
+          </div>
+        </div>
       </section>
 
       <section className="px-4 sm:px-6 lg:px-12 mt-14">

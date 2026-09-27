@@ -5,7 +5,7 @@ import { TrendingUp, Package, Truck, Scale, AlertTriangle, MessageCircle, Shoppi
 import { pedidosStore, avancar, ETAPAS } from "@/lib/pedidos";
 import { PRODUTOS } from "@/lib/produtos";
 import { LOTES, PESAGENS_HOJE } from "@/lib/gado";
-import { arrobas, brl, kg } from "@/lib/format";
+import { arrobas, brl, kg, qtdUnidade } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/components/ui/toast";
 import { IconeProduto } from "@/components/ui/icone-produto";
@@ -14,6 +14,7 @@ const VENDAS_MES = [
   { nome: "Açaí & Polpas", valor: 22170 },
   { nome: "Gado", valor: 14700 },
   { nome: "Cacau & Castanhas", valor: 11450 },
+  { nome: "Leite", valor: 5400 },
   { nome: "Frutas", valor: 4200 },
 ];
 
@@ -128,7 +129,7 @@ export default function Painel() {
               {baixo.map((p) => (
                 <li key={p.id} className="flex justify-between">
                   <span className="flex items-center gap-2"><IconeProduto id={p.id} size={16} className="text-acai-600" />{p.nome}</span>
-                  <span className={clsx("font-bold", p.estoque < 20 ? "text-alerta" : "text-ouro-700")}>{p.estoque} {p.unidade.split(" ")[0]}{p.estoque > 1 && !p.unidade.startsWith("kg") ? "s" : ""}</span>
+                  <span className={clsx("font-bold", p.estoque < 20 ? "text-alerta" : "text-ouro-700")}>{qtdUnidade(p.estoque, p.unidade.split(" ")[0])}</span>
                 </li>
               ))}
             </ul>
