@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroFlow · Protótipo — Sítio Fazenda Nova Canaã</title>
+<style>
+  :root {
+    --bg: #f6f4ee;
+    --surface: #ffffff;
+    --ink: #1f2a1f;
+    --muted: #6b7568;
+    --line: #e4e0d5;
+    --green: #2f6b3a;
+    --green-2: #3f8a4c;
+    --green-soft: #e6f0e3;
+    --acai: #5b2a5e;
+    --acai-soft: #f1e6f2;
+    --amber: #b7791f;
+    --amber-soft: #fbf1dc;
+    --red: #b43c3c;
+    --red-soft: #f8e3e3;
+    --wa: #075e54;
+    --wa-bg: #ece5dd;
+    --wa-out: #dcf8c6;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(30, 40, 30, .06), 0 8px 24px rgba(30, 40, 30, .08);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); }
+  button { font: inherit; cursor: pointer; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Topo */
+  .top { background: var(--green); color: #fff; }
+  .top-inner { max-width: 1240px; margin: 0 auto; padding: 18px 24px 0; }
+  .brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: -.3px; }
+  .logo span { opacity: .7; font-weight: 600; }
+  .tenant { margin-left: auto; font-size: 13px; background: rgba(255,255,255,.14); padding: 6px 12px; border-radius: 999px; }
+  .proto { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; background: var(--amber); padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+  .tabs { display: flex; gap: 4px; margin-top: 16px; overflow-x: auto; }
+  .tab { background: none; border: 0; color: rgba(255,255,255,.75); padding: 12px 16px; border-radius: 10px 10px 0 0; white-space: nowrap; font-weight: 600; }
+  .tab:hover { color: #fff; }
+  .tab[aria-selected="true"] { background: var(--bg); color: var(--green); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 60px; }
+  section[hidden] { display: none; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.4px; }
+  h2 { font-size: 18px; margin: 0 0 12px; }
+  h3 { font-size: 15px; margin: 0 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 24px; max-width: 760px; line-height: 1.5; }
+
+  /* Visão geral */
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .app-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); text-align: left; display: flex; flex-direction: column; gap: 8px; transition: transform .15s; }
+  .app-card:hover { transform: translateY(-2px); border-color: var(--green-2); }
+  .app-card .ico { font-size: 30px; }
+  .app-card strong { font-size: 16px; }
+  .app-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .app-card .who { margin-top: auto; font-size: 12px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .05em; }
+  .flow { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .flow-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; }
+  .flow-steps .step { background: var(--green-soft); color: var(--green); padding: 8px 12px; border-radius: 10px; font-weight: 600; }
+  .flow-steps .arrow { color: var(--muted); }
+
+  /* Molduras */
+  .browser, .window { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+  .chrome { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #efece4; border-bottom: 1px solid var(--line); }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: #d8d3c6; }
+  .url { flex: 1; margin-left: 10px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; font-size: 12px; color: var(--muted); }
+  .win-title { font-size: 12px; color: var(--muted); margin-left: 6px; }
+  .phone-wrap { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+  .phone { width: 360px; height: 720px; background: #111; border-radius: 42px; padding: 12px; box-shadow: var(--shadow); flex-shrink: 0; }
+  .screen { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; display: flex; flex-direction: column; background: #fff; position: relative; }
+  .side-notes { flex: 1; min-width: 260px; max-width: 480px; }
+  .note { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px; font-size: 14px; line-height: 1.5; }
+  .note strong { display: block; margin-bottom: 4px; }
+
+  /* Loja (web) */
+  .shop { display: grid; grid-template-columns: 220px 1fr; min-height: 620px; }
+  .shop-nav { background: #faf8f3; border-right: 1px solid var(--line); padding: 16px 12px; }
+  .shop-nav button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 10px 12px; border-radius: 8px; color: var(--ink); font-weight: 600; font-size: 14px; }
+  .shop-nav button[aria-current="true"] { background: var(--green-soft); color: var(--green); }
+  .shop-nav .sep { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 14px 12px 6px; }
+  .shop-body { padding: 22px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .kpi { border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .kpi small { color: var(--muted); font-size: 12px; }
+  .kpi div { font-size: 22px; font-weight: 700; margin-top: 4px; }
+  .grid-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+  .prod { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .prod .em { font-size: 34px; }
+  .prod .name { font-weight: 700; }
+  .prod .unit { color: var(--muted); font-size: 12px; }
+  .prod .price { font-weight: 700; color: var(--green); }
+  .prod button, .btn { border: 0; background: var(--green); color: #fff; padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 13px; }
+  .btn.ghost { background: var(--green-soft); color: var(--green); }
+  .btn.acai { background: var(--acai); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+  .tag.green { background: var(--green-soft); color: var(--green); }
+  .tag.amber { background: var(--amber-soft); color: var(--amber); }
+  .tag.red { background: var(--red-soft); color: var(--red); }
+  .tag.acai { background: var(--acai-soft); color: var(--acai); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); }
+  .shop-split { display: grid; grid-template-columns: 1fr 280px; gap: 18px; }
+  .cart { border: 1px solid var(--line); border-radius: 12px; padding: 14px; align-self: start; position: sticky; top: 12px; }
+  .cart-line { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .cart-total { display: flex; justify-content: space-between; font-weight: 700; margin: 12px 0; }
+  .empty { color: var(--muted); font-size: 13px; }
+  .track { display: flex; gap: 0; margin: 10px 0 4px; }
+  .track span { flex: 1; height: 6px; background: var(--line); }
+  .track span.on { background: var(--green-2); }
+  .track span:first-child { border-radius: 4px 0 0 4px; }
+  .track span:last-child { border-radius: 0 4px 4px 0; }
+
+  /* WhatsApp */
+  .wa-head { background: var(--wa); color: #fff; padding: 38px 14px 12px; display: flex; align-items: center; gap: 10px; }
+  .wa-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--acai); display: grid; place-items: center; font-size: 20px; }
+  .wa-head b { display: block; font-size: 15px; }
+  .wa-head small { opacity: .8; font-size: 12px; }
+  .wa-body { flex: 1; background: var(--wa-bg); padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+  .msg { max-width: 82%; padding: 7px 10px 18px; border-radius: 8px; font-size: 14px; line-height: 1.38; position: relative; white-space: pre-line; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+  .msg.in { background: #fff; align-self: flex-start; border-top-left-radius: 2px; }
+  .msg.out { background: var(--wa-out); align-self: flex-end; border-top-right-radius: 2px; }
+  .msg time { position: absolute; right: 8px; bottom: 3px; font-size: 10px; color: #7b8a7b; }
+  .wa-quick { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 10px; background: var(--wa-bg); border-top: 1px solid rgba(0,0,0,.05); }
+  .wa-quick button { background: #fff; border: 1px solid #cfd8cf; color: var(--wa); border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 600; }
+  .wa-input { display: flex; gap: 8px; padding: 8px 10px 16px; background: var(--wa-bg); }
+  .wa-input input { flex: 1; border: 0; border-radius: 999px; padding: 10px 14px; font: inherit; font-size: 14px; }
+  .wa-input button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--wa); color: #fff; font-size: 16px; }
+
+  /* Agropeso (desktop) */
+  .ap { display: grid; grid-template-columns: 340px 1fr; min-height: 600px; background: #f3f5f2; }
+  .ap-left { background: #fff; border-right: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .scale { background: #0f1a12; color: #7dff9a; border-radius: 12px; padding: 18px; text-align: right; font-family: "Consolas", "Courier New", monospace; }
+  .scale .kg { font-size: 54px; font-weight: 700; letter-spacing: 1px; }
+  .scale .unit { font-size: 18px; opacity: .8; }
+  .scale .st { display: flex; justify-content: space-between; font-size: 12px; color: #9fb7a4; margin-bottom: 6px; }
+  .scale .st b.stable { color: #7dff9a; }
+  .scale .st b.unstable { color: #ffcf5a; }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+  .field label { color: var(--muted); font-weight: 600; font-size: 12px; }
+  .field input, .field select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ap-right { padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .ap-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .ap-kpis .kpi { background: #fff; }
+  .label-preview { display: grid; grid-template-columns: 1fr auto; gap: 10px; border: 2px dashed #9aa39a; border-radius: 10px; padding: 12px 14px; font-family: "Consolas", "Courier New", monospace; font-size: 13px; background: #fff; max-width: 420px; }
+  .label-preview .big { font-size: 22px; font-weight: 700; }
+  .barcode { width: 120px; height: 56px; background: repeating-linear-gradient(90deg, #111 0 2px, #fff 2px 3px, #111 3px 4px, #fff 4px 7px, #111 7px 10px, #fff 10px 11px); align-self: center; }
+  .flash { animation: flash 1s ease; }
+  @keyframes flash { from { background: var(--green-soft); } to { background: transparent; } }
+
+  /* App de campo (mobile) */
+  .m-head { background: var(--green); color: #fff; padding: 40px 18px 16px; }
+  .m-head small { opacity: .8; }
+  .m-head b { display: block; font-size: 20px; margin-top: 2px; }
+  .m-body { flex: 1; overflow-y: auto; padding: 14px; background: #f3f5f2; display: flex; flex-direction: column; gap: 12px; }
+  .m-card { background: #fff; border-radius: 14px; padding: 14px; border: 1px solid var(--line); }
+  .m-scale { text-align: center; }
+  .m-scale .kg { font-size: 48px; font-weight: 800; color: var(--green); }
+  .m-status { font-size: 12px; font-weight: 700; }
+  .m-bt { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--green); background: var(--green-soft); padding: 4px 10px; border-radius: 999px; }
+  .m-list { display: flex; flex-direction: column; }
+  .m-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .m-item:last-child { border-bottom: 0; }
+  .m-tabbar { display: flex; border-top: 1px solid var(--line); background: #fff; padding: 8px 0 18px; }
+  .m-tabbar button { flex: 1; background: none; border: 0; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .m-tabbar button span { font-size: 20px; }
+  .m-tabbar button[aria-current="true"] { color: var(--green); font-weight: 700; }
+  .big-btn { width: 100%; padding: 14px; font-size: 16px; border-radius: 12px; }
+  .offline { font-size: 12px; color: var(--amber); background: var(--amber-soft); padding: 6px 10px; border-radius: 8px; text-align: center; }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 14px; opacity: 0; transition: .25s; pointer-events: none; z-index: 10; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 24px 30px; }
+
+  @media (max-width: 900px) {
+    .shop, .ap, .shop-split { grid-template-columns: 1fr; }
+    .shop-nav { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    .shop-nav .sep { display: none; }
+    .kpis, .ap-kpis { grid-template-columns: repeat(2, 1fr); }
+    .phone { width: 100%; max-width: 360px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="logo">AgroFlow <span>by ChronoKairo</span></div>
+      <span class="proto">Protótipo</span>
+      <div class="tenant">🌱 Sítio Fazenda Nova Canaã · CAD Brasília</div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="geral" aria-selected="true">Visão geral</button>
+      <button class="tab" role="tab" data-tab="loja">🛒 Loja &amp; Pedidos</button>
+      <button class="tab" role="tab" data-tab="whats">💬 Atendimento WhatsApp</button>
+      <button class="tab" role="tab" data-tab="agropeso">⚖️ Agropeso (escritório)</button>
+      <button class="tab" role="tab" data-tab="campo">📱 App de campo</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- VISÃO GERAL -->
+  <section id="geral">
+    <h1>Como o AgroFlow funciona no Sítio Fazenda Nova Canaã</h1>
+    <p class="lead">Quatro telas, um sistema. A produção de frutas e o gado ficam no mesmo lugar: o cliente pede pelo WhatsApp ou pela loja, o escritório acompanha pedidos e entregas, e o curral pesa e etiqueta os animais que vão para venda. Clique em cada app para ver como ficaria.</p>
+
+    <div class="apps">
+      <button class="app-card" data-go="loja">
+        <div class="ico">🛒</div>
+        <strong>Loja &amp; Pedidos</strong>
+        <p>Catálogo com açaí, cacau, cupuaçu, castanha, frutas e gado. Pedidos, entregas e pagamentos num painel só.</p>
+        <div class="who">Escritório · navegador</div>
+      </button>
+      <button class="app-card" data-go="whats">
+        <div class="ico">💬</div>
+        <strong>Atendimento WhatsApp</strong>
+        <p>O cliente faz o pedido conversando com o número do sítio. O bot responde preço, disponibilidade e prazo de entrega.</p>
+        <div class="who">Cliente · celular</div>
+      </button>
+      <button class="app-card" data-go="agropeso">
+        <div class="ico">⚖️</div>
+        <strong>Agropeso</strong>
+        <p>Pesagem do gado ligada à balança, cadastro por brinco e raça (Nelore x Zebu, Girolando), cálculo de arrobas e etiqueta.</p>
+        <div class="who">Escritório / curral · computador</div>
+      </button>
+      <button class="app-card" data-go="campo">
+        <div class="ico">📱</div>
+        <strong>App de campo</strong>
+        <p>Pesagem e conferência de lotes pelo celular, direto no curral. Funciona sem internet e sincroniza depois.</p>
+        <div class="who">Vaqueiro · celular</div>
+      </button>
+    </div>
+
+    <div class="flow">
+      <h2>Do pedido à entrega</h2>
+      <div class="flow-steps">
+        <span class="step">Cliente pede no WhatsApp</span><span class="arrow">→</span>
+        <span class="step">Pedido cai na Loja</span><span class="arrow">→</span>
+        <span class="step">Separação / pesagem</span><span class="arrow">→</span>
+        <span class="step">Etiqueta e romaneio</span><span class="arrow">→</span>
+        <span class="step">Entrega rastreada</span><span class="arrow">→</span>
+        <span class="step">Pagamento (Pix / boleto)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOJA -->
+  <section id="loja" hidden>
+    <h1>Loja &amp; Pedidos</h1>
+    <p class="lead">Painel do escritório, acessado pelo navegador. Aqui ficam o catálogo do sítio, os pedidos que chegam (da loja e do WhatsApp) e o acompanhamento das entregas.</p>
+
+    <div class="browser">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url">https://novacanaa.agroflow.app/<span id="shop-path">painel</span></div></div>
+      <div class="shop">
+        <nav class="shop-nav">
+          <div class="sep">Sítio Nova Canaã</div>
+          <button data-view="painel" aria-current="true">📊 Painel</button>
+          <button data-view="catalogo">🧺 Catálogo</button>
+          <button data-view="pedidos">📦 Pedidos</button>
+          <button data-view="entregas">🚚 Entregas</button>
+        </nav>
+        <div class="shop-body">
+
+          <div data-panel="painel">
+            <h2>Bom dia! Resumo de hoje</h2>
+            <div class="kpis">
+              <div class="kpi"><small>Pedidos hoje</small><div class="num" id="kpi-pedidos">7</div></div>
+              <div class="kpi"><small>Faturamento do mês</small><div class="num">R$ 48.320</div></div>
+              <div class="kpi"><small>Entregas em rota</small><div class="num">3</div></div>
+              <div class="kpi"><small>Cabeças à venda</small><div class="num">24</div></div>
+            </div>
+            <div class="shop-split">
+              <div>
+                <h3>Mais vendidos no mês</h3>
+                <table>
+                  <thead><tr><th>Produto</th><th>Qtd.</th><th>Receita</th></tr></thead>
+                  <tbody>
+                    <tr><td>🟣 Açaí (polpa)</td><td class="num">1.240 kg</td><td class="num">R$ 18.600</td></tr>
+                    <tr><td>🐂 Gado Nelore x Zebu</td><td class="num">3 cab.</td><td class="num">R$ 14.700</td></tr>
+                    <tr><td>🌰 Castanha-do-amazonas</td><td class="num">310 kg</td><td class="num">R$ 7.130</td></tr>
+                    <tr><td>🍫 Cacau (amêndoa)</td><td class="num">180 kg</td><td class="num">R$ 4.320</td></tr>
+                    <tr><td>🥭 Cupuaçu (polpa)</td><td class="num">160 kg</td><td class="num">R$ 3.570</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="cart">
+                <h3>Avisos</h3>
+                <p class="empty" style="margin:0 0 8px">🟡 Estoque de polpa de tucumã abaixo de 20 kg.</p>
+                <p class="empty" style="margin:0 0 8px">🟢 Lote L-12 (Girolando) pesado hoje: 8 cabeças.</p>
+                <p class="empty" style="margin:0">💬 2 pedidos novos pelo WhatsApp aguardando confirmação.</p>
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="catalogo" hidden>
+            <div class="shop-split">
+              <div>
+                <h2>Catálogo</h2>
+                <div class="grid-products" id="catalog"></div>
+              </div>
+              <aside class="cart">
+                <h3>Novo pedido</h3>
+                <div id="cart-lines"><p class="empty">Adicione produtos do catálogo.</p></div>
+                <div class="cart-total"><span>Total</span><span class="num" id="cart-total">R$ 0,00</span></div>
+                <button class="btn" style="width:100%" id="cart-send" disabled>Fechar pedido</button>
+              </aside>
+            </div>
+          </div>
+
+          <div data-panel="pedidos" hidden>
+            <h2>Pedidos</h2>
+            <table>
+              <thead><tr><th>#</th><th>Cliente</th><th>Itens</th><th>Canal</th><th>Total</th><th>Status</th></tr></thead>
+              <tbody id="orders"></tbody>
+            </table>
+          </div>
+
+          <div data-panel="entregas" hidden>
+            <h2>Entregas</h2>
+            <div class="grid-products" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))" id="deliveries"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP -->
+  <section id="whats" hidden>
+    <h1>Atendimento WhatsApp</h1>
+    <p class="lead">O cliente conversa com o número do sítio. O bot atende 24h, mostra os produtos, monta o pedido e manda para o painel da loja. Toque nos botões ou digite para testar.</p>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="wa-head">
+            <div class="wa-avatar">🌱</div>
+            <div><b>Sítio Nova Canaã</b><small>Conta comercial · online</small></div>
+          </div>
+          <div class="wa-body" id="wa-body"></div>
+          <div class="wa-quick" id="wa-quick"></div>
+          <form class="wa-input" id="wa-form">
+            <input id="wa-text" placeholder="Mensagem" autocomplete="off">
+            <button type="submit" aria-label="Enviar">➤</button>
+          </form>
+        </div>
+      </div>
+      <div class="side-notes">
+        <div class="note"><strong>Número único do sítio</strong>O cliente não precisa baixar nada: usa o WhatsApp que já tem.</div>
+        <div class="note"><strong>Pedido cai direto no painel</strong>Quando o cliente confirma, o pedido aparece na aba <em>Pedidos</em> da Loja com o canal “WhatsApp”.</div>
+        <div class="note"><strong>Venda de gado com atendimento humano</strong>Pedidos de gado são encaminhados para alguém do sítio, com os lotes disponíveis e o peso médio do Agropeso.</div>
+        <button class="btn ghost" id="wa-reset">↺ Recomeçar conversa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGROPESO -->
+  <section id="agropeso" hidden>
+    <h1>Agropeso: pesagem e gestão do gado</h1>
+    <p class="lead">Programa do computador ligado à balança do curral. Lê o peso sozinho, calcula as arrobas e imprime a etiqueta do animal. Clique em <b>Animal na balança</b> para simular uma pesagem.</p>
+
+    <div class="window">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-title">Agropeso — Sítio Fazenda Nova Canaã · Balança COM3 conectada</span></div>
+      <div class="ap">
+        <div class="ap-left">
+          <div class="scale">
+            <div class="st"><span>BALANÇA 01 · CURRAL</span><b id="scale-st" class="stable">ESTÁVEL</b></div>
+            <div><span class="kg num" id="scale-kg">0,0</span> <span class="unit">kg</span></div>
+          </div>
+          <button class="btn" id="btn-animal">🐂 Animal na balança</button>
+          <div class="row2">
+            <div class="field"><label>Brinco</label><input id="f-brinco" value="NC-0147"></div>
+            <div class="field"><label>Lote</label><select id="f-lote"><option>L-11</option><option selected>L-12</option><option>L-13</option></select></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Raça</label><select id="f-raca"><option>Nelore x Zebu</option><option>Girolando</option></select></div>
+            <div class="field"><label>Sexo</label><select id="f-sexo"><option>Macho</option><option>Fêmea</option></select></div>
+          </div>
+          <div class="field"><label>Procedência</label><input value="Sítio Fazenda Nova Canaã — Pasto 3"></div>
+          <button class="btn acai" id="btn-registrar" disabled>Registrar pesagem e imprimir etiqueta</button>
+        </div>
+        <div class="ap-right">
+          <div class="ap-kpis">
+            <div class="kpi"><small>Pesados hoje</small><div class="num" id="k-qtd">0</div></div>
+            <div class="kpi"><small>Peso médio</small><div class="num" id="k-med">—</div></div>
+            <div class="kpi"><small>Total em arrobas</small><div class="num" id="k-arr">0,0 @</div></div>
+            <div class="kpi"><small>Valor estimado</small><div class="num" id="k-val">R$ 0</div></div>
+          </div>
+          <div class="panel">
+            <h3>Pesagens de hoje</h3>
+            <table>
+              <thead><tr><th>Hora</th><th>Brinco</th><th>Raça</th><th>Sexo</th><th>Lote</th><th>Peso</th><th>Arrobas</th></tr></thead>
+              <tbody id="weighings"><tr><td colspan="7" class="empty">Nenhuma pesagem ainda. Coloque um animal na balança.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <h3>Última etiqueta impressa (Zebra)</h3>
+            <div class="label-preview" id="label"><div class="empty">A etiqueta aparece aqui depois do registro.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPO -->
+  <section id="campo" hidden>
+    <h1>App de campo</h1>
+    <p class="lead">No celular do vaqueiro. Conecta na balança por Bluetooth, pesa, confere o lote e funciona mesmo sem sinal. Quando pega internet, sincroniza com o Agropeso.</p>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="m-head"><small>Sítio Nova Canaã · Curral</small><b id="m-title">Pesagem</b></div>
+          <div class="m-body" id="m-body"></div>
+          <nav class="m-tabbar">
+            <button data-m="pesar" aria-current="true"><span>⚖️</span>Pesar</button>
+            <button data-m="lotes"><span>🐄</span>Lotes</button>
+            <button data-m="sync"><span>🔄</span>Sincronizar</button>
+          </nav>
+        </div>
+      </div>
+      <div class="side-notes">
+        <div class="note"><strong>Sem internet no pasto? Sem problema</strong>As pesagens ficam guardadas no celular e sobem para o Agropeso quando houver sinal.</div>
+        <div class="note"><strong>Balança por Bluetooth</strong>Mesma leitura do computador do escritório, sem digitar o peso.</div>
+        <div class="note"><strong>Conferência de lote</strong>O vaqueiro vê quantas cabeças faltam pesar em cada lote antes de embarcar.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Protótipo ilustrativo · valores, clientes e pedidos fictícios · AgroFlow by ChronoKairo</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const fmt1 = v => v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const now = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2400); }
+
+  // Abas principais
+  function openTab(id) {
+    $$(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id));
+    $$("main > section").forEach(s => s.hidden = s.id !== id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $$(".tab").forEach(b => b.onclick = () => openTab(b.dataset.tab));
+  $$("[data-go]").forEach(b => b.onclick = () => openTab(b.dataset.go));
+
+  // ---------- Loja ----------
+  const PRODUCTS = [
+    { id: "acai", em: "🟣", name: "Açaí (polpa)", unit: "kg", price: 15 },
+    { id: "cacau", em: "🍫", name: "Cacau (amêndoa)", unit: "kg", price: 24 },
+    { id: "manga", em: "🥭", name: "Manga", unit: "cx 20 kg", price: 60 },
+    { id: "cupuacu", em: "🟤", name: "Cupuaçu (polpa)", unit: "kg", price: 22.3 },
+    { id: "tucuma", em: "🟠", name: "Tucumã", unit: "kg", price: 18 },
+    { id: "mari", em: "🟡", name: "Mari", unit: "kg", price: 12 },
+    { id: "cacaui", em: "🌿", name: "Cacauí", unit: "kg", price: 20 },
+    { id: "castanha", em: "🌰", name: "Castanha-do-amazonas", unit: "kg", price: 23 },
+    { id: "jaca", em: "🍈", name: "Jaca", unit: "unid.", price: 15 },
+    { id: "limao", em: "🍋", name: "Limão", unit: "saco 20 kg", price: 45 },
+    { id: "nelore", em: "🐂", name: "Gado Nelore x Zebu", unit: "cabeça", price: 4900, tag: "Sob consulta" },
+    { id: "girolando", em: "🐄", name: "Gado Girolando", unit: "cabeça", price: 5600, tag: "Sob consulta" },
+  ];
+  const cart = {};
+  const orders = [
+    { n: 1043, cli: "Açaíteria Ponto Roxo", itens: "Açaí 80 kg", canal: "WhatsApp", total: 1200, st: "Em rota" },
+    { n: 1042, cli: "Mercadinho Aeroporto", itens: "Limão 5 sacos, Manga 3 cx", canal: "Loja", total: 405, st: "Separando" },
+    { n: 1041, cli: "Sorveteria Tropical", itens: "Cupuaçu 40 kg, Tucumã 10 kg", canal: "WhatsApp", total: 1072, st: "Entregue" },
+    { n: 1040, cli: "Frigorífico parceiro", itens: "Nelore x Zebu 3 cab.", canal: "Loja", total: 14700, st: "Aguardando pagamento" },
+  ];
+  const deliveries = [
+    { n: 1043, cli: "Açaíteria Ponto Roxo", end: "Centro", mot: "Josué", step: 3, eta: "15 min" },
+    { n: 1042, cli: "Mercadinho Aeroporto", end: "Estrada do Aeroporto, km 5", mot: "—", step: 1, eta: "hoje, 16h" },
+    { n: 1039, cli: "Empório da Castanha", end: "Bairro Novo", mot: "Josué", step: 4, eta: "entregue 09:40" },
+  ];
+  const STEPS = ["Recebido", "Separando", "Carregado", "Em rota", "Entregue"];
+  const stTag = st => ({ "Entregue": "green", "Em rota": "acai", "Separando": "amber", "Aguardando pagamento": "red", "Novo": "amber" }[st] || "green");
+
+  function renderCatalog() {
+    $("#catalog").innerHTML = PRODUCTS.map(p => `
+      <div class="prod">
+        <div class="em">${p.em}</div>
+        <div class="name">${p.name}</div>
+        <div class="unit">por ${p.unit} ${p.tag ? `<span class="tag amber">${p.tag}</span>` : ""}</div>
+        <div class="price num">${brl(p.price)}</div>
+        <button data-add="${p.id}">+ Adicionar</button>
+      </div>`).join("");
+    $$("[data-add]").forEach(b => b.onclick = () => { cart[b.dataset.add] = (cart[b.dataset.add] || 0) + 1; renderCart(); });
+  }
+  function cartTotal() { return Object.entries(cart).reduce((s, [id, q]) => s + PRODUCTS.find(p => p.id === id).price * q, 0); }
+  function renderCart() {
+    const lines = Object.entries(cart);
+    $("#cart-lines").innerHTML = lines.length ? lines.map(([id, q]) => {
+      const p = PRODUCTS.find(x => x.id === id);
+      return `<div class="cart-line"><span>${q}× ${p.name}</span><span class="num">${brl(p.price * q)}</span></div>`;
+    }).join("") : `<p class="empty">Adicione produtos do catálogo.</p>`;
+    $("#cart-total").textContent = brl(cartTotal());
+    $("#cart-send").disabled = !lines.length;
+  }
+  $("#cart-send").onclick = () => {
+    const itens = Object.entries(cart).map(([id, q]) => `${PRODUCTS.find(p => p.id === id).name.split(" (")[0]} ${q}`).join(", ");
+    addOrder({ cli: "Pedido de balcão", itens, canal: "Loja", total: cartTotal() });
+    Object.keys(cart).forEach(k => delete cart[k]); renderCart();
+    shopView("pedidos");
+  };
+  function addOrder(o) {
+    const n = orders[0].n + 1;
+    orders.unshift({ n, st: "Novo", ...o });
+    $("#kpi-pedidos").textContent = +$("#kpi-pedidos").textContent + 1;
+    renderOrders(true);
+    toast(`Pedido #${n} criado (${o.canal})`);
+  }
+  function renderOrders(flash) {
+    $("#orders").innerHTML = orders.map((o, i) => `
+      <tr class="${flash && i === 0 ? "flash" : ""}"><td class="num">#${o.n}</td><td>${o.cli}</td><td>${o.itens}</td>
+      <td>${o.canal === "WhatsApp" ? "💬" : "🛒"} ${o.canal}</td><td class="num">${brl(o.total)}</td>
+      <td><span class="tag ${stTag(o.st)}">${o.st}</span></td></tr>`).join("");
+  }
+  function renderDeliveries() {
+    $("#deliveries").innerHTML = deliveries.map(d => `
+      <div class="prod">
+        <div style="display:flex;justify-content:space-between"><b>#${d.n}</b><span class="tag ${d.step === 4 ? "green" : "acai"}">${STEPS[d.step]}</span></div>
+        <div class="name">${d.cli}</div>
+        <div class="unit">📍 ${d.end} · 🧑 ${d.mot}</div>
+        <div class="track">${STEPS.map((_, i) => `<span class="${i <= d.step ? "on" : ""}"></span>`).join("")}</div>
+        <div class="unit">⏱ ${d.eta}</div>
+      </div>`).join("");
+  }
+  function shopView(v) {
+    $$(".shop-nav button").forEach(b => b.setAttribute("aria-current", b.dataset.view === v));
+    $$("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== v);
+    $("#shop-path").textContent = v;
+  }
+  $$(".shop-nav button").forEach(b => b.onclick = () => shopView(b.dataset.view));
+  renderCatalog(); renderCart(); renderOrders(); renderDeliveries();
+
+  // ---------- WhatsApp ----------
+  const wa = { state: "start", item: null };
+  function waMsg(text, dir = "in") {
+    const el = document.createElement("div");
+    el.className = `msg ${dir}`; el.innerHTML = `${text}<time>${now()}</time>`;
+    $("#wa-body").append(el); $("#wa-body").scrollTop = 1e6;
+  }
+  function waQuick(opts) {
+    $("#wa-quick").innerHTML = opts.map(o => `<button>${o}</button>`).join("");
+    $$("#wa-quick button").forEach(b => b.onclick = () => waUser(b.textContent));
+  }
+  function waBot(text, opts = [], delay = 700) {
+    $("#wa-quick").innerHTML = "";
+    setTimeout(() => { waMsg(text); waQuick(opts); }, delay);
+  }
+  const MENU = ["🟣 Açaí", "🍫 Cacau", "🌰 Castanha", "🥭 Outras frutas", "🐂 Gado"];
+  function waStart() {
+    $("#wa-body").innerHTML = ""; wa.state = "menu";
+    waMsg("Oi! Quero fazer um pedido", "out");
+    waBot("Olá! 🌱 Aqui é o *Sítio Fazenda Nova Canaã*, CAD Brasília.\nO que você procura hoje?", MENU);
+  }
+  function waUser(t) {
+    waMsg(t, "out");
+    const s = t.toLowerCase();
+    if (wa.state === "qtd") {
+      const q = parseInt(s) || 10;
+      const p = PRODUCTS.find(x => x.id === wa.item);
+      wa.qtd = q; wa.state = "confirm";
+      return waBot(`Anotado: *${q} ${p.unit}* de ${p.name} = *${brl(q * p.price)}*.\nEntrega em até 48h (seg–sáb). Pagamento por Pix ou boleto.\nPosso confirmar?`, ["✅ Confirmar", "❌ Cancelar"]);
+    }
+    if (wa.state === "confirm") {
+      if (s.includes("confirm")) {
+        const p = PRODUCTS.find(x => x.id === wa.item);
+        addOrder({ cli: "Cliente WhatsApp (92 9xxxx-4411)", itens: `${p.name.split(" (")[0]} ${wa.qtd} ${p.unit}`, canal: "WhatsApp", total: wa.qtd * p.price });
+        wa.state = "done";
+        return waBot(`Pedido confirmado! 🎉 Número *#${orders[0].n}*.\nVou te avisar aqui quando sair para entrega. Chave Pix: novacanaa@agroflow.app`, ["🔁 Novo pedido"]);
+      }
+      wa.state = "menu";
+      return waBot("Tudo bem, pedido cancelado. Posso ajudar com outra coisa?", MENU);
+    }
+    if (s.includes("novo")) { wa.state = "menu"; return waBot("Claro! O que vai ser?", MENU); }
+    if (s.includes("gado")) {
+      wa.state = "done";
+      return waBot("🐂 Temos disponível:\n• Nelore x Zebu, lote L-11: 12 cab., média 468 kg (15,6 @)\n• Girolando, lote L-12: 8 cab., média 402 kg (13,4 @)\n\nVou chamar alguém do sítio para negociar com você. 👨‍🌾", ["🔁 Novo pedido"]);
+    }
+    const map = [["açaí", "acai"], ["acai", "acai"], ["cacau", "cacau"], ["castanha", "castanha"], ["cupua", "cupuacu"], ["manga", "manga"], ["limão", "limao"], ["limao", "limao"], ["tucum", "tucuma"], ["jaca", "jaca"]];
+    const hit = map.find(([k]) => s.includes(k));
+    if (s.includes("outras")) return waBot("Frutas da semana: 🥭 Manga, 🟤 Cupuaçu, 🟠 Tucumã, 🟡 Mari, 🌿 Cacauí, 🍈 Jaca, 🍋 Limão.\nQual você quer?", ["🟤 Cupuaçu", "🥭 Manga", "🍋 Limão", "🟠 Tucumã"]);
+    if (hit) {
+      const p = PRODUCTS.find(x => x.id === hit[1]);
+      wa.item = p.id; wa.state = "qtd";
+      return waBot(`${p.em} *${p.name}*: ${brl(p.price)} por ${p.unit}.\nQuantos ${p.unit} você quer?`, p.unit === "kg" ? ["10", "20", "50"] : ["1", "3", "5"]);
+    }
+    waBot("Não entendi 😅 Escolhe uma opção abaixo:", MENU);
+  }
+  $("#wa-form").onsubmit = e => { e.preventDefault(); const t = $("#wa-text").value.trim(); if (t) { $("#wa-text").value = ""; waUser(t); } };
+  $("#wa-reset").onclick = waStart;
+  waStart();
+
+  // ---------- Agropeso ----------
+  const ARROBA_KG = 30;      // arroba de peso vivo
+  const PRECO_ARROBA = 310;  // ilustrativo
+  const weighings = [];
+  let reading = 0, stable = true, brincoSeq = 147;
+  function setScale(v, isStable) {
+    $("#scale-kg").textContent = fmt1(v);
+    const st = $("#scale-st"); st.textContent = isStable ? "ESTÁVEL" : "OSCILANDO…"; st.className = isStable ? "stable" : "unstable";
+  }
+  $("#btn-animal").onclick = () => {
+    const raca = $("#f-raca").value;
+    const target = raca === "Girolando" ? 360 + Math.random() * 90 : 420 + Math.random() * 110;
+    $("#btn-animal").disabled = true; $("#btn-registrar").disabled = true;
+    let t = 0;
+    const iv = setInterval(() => {
+      t++;
+      const noise = (12 - t) * (Math.random() * 6 - 3);
+      reading = t < 12 ? target * Math.min(1, t / 5) + noise : target;
+      setScale(Math.max(0, reading), t >= 12);
+      if (t >= 12) { clearInterval(iv); $("#btn-registrar").disabled = false; $("#btn-animal").disabled = false; }
+    }, 110);
+  };
+  $("#btn-registrar").onclick = () => {
+    const w = { hora: now(), brinco: $("#f-brinco").value, raca: $("#f-raca").value, sexo: $("#f-sexo").value, lote: $("#f-lote").value, kg: Math.round(reading * 10) / 10 };
+    w.arr = w.kg / ARROBA_KG;
+    weighings.unshift(w);
+    $("#weighings").innerHTML = weighings.map((x, i) => `<tr class="${i === 0 ? "flash" : ""}"><td>${x.hora}</td><td>${x.brinco}</td><td>${x.raca}</td><td>${x.sexo}</td><td>${x.lote}</td><td class="num">${fmt1(x.kg)} kg</td><td class="num">${fmt1(x.arr)} @</td></tr>`).join("");
+    const tot = weighings.reduce((s, x) => s + x.kg, 0), arr = tot / ARROBA_KG;
+    $("#k-qtd").textContent = weighings.length;
+    $("#k-med").textContent = `${fmt1(tot / weighings.length)} kg`;
+    $("#k-arr").textContent = `${fmt1(arr)} @`;
+    $("#k-val").textContent = brl(arr * PRECO_ARROBA).replace(/,\d\d$/, "");
+    $("#label").innerHTML = `
+      <div>
+        <div>SÍTIO FAZENDA NOVA CANAÃ</div>
+        <div class="big">${w.brinco}</div>
+        <div>${w.raca.toUpperCase()} · ${w.sexo.toUpperCase()} · LOTE ${w.lote}</div>
+        <div>PESO: ${fmt1(w.kg)} KG · ${fmt1(w.arr)} @</div>
+        <div>${new Date().toLocaleDateString("pt-BR")} ${w.hora} · BAL 01</div>
+      </div><div class="barcode"></div>`;
+    toast(`Etiqueta de ${w.brinco} enviada para a impressora Zebra`);
+    brincoSeq++; $("#f-brinco").value = `NC-0${brincoSeq}`;
+    $("#btn-registrar").disabled = true; setScale(0, true);
+  };
+
+  // ---------- App de campo ----------
+  const LOTES = [
+    { id: "L-11", raca: "Nelore x Zebu", total: 12, pesados: 12, media: 468 },
+    { id: "L-12", raca: "Girolando", total: 10, pesados: 8, media: 402 },
+    { id: "L-13", raca: "Nelore x Zebu", total: 14, pesados: 3, media: 431 },
+  ];
+  let mPend = 3, mWeight = 0;
+  const M = {
+    pesar: () => `
+      <div class="m-card m-scale">
+        <div class="m-bt">🔵 Balança conectada (Bluetooth)</div>
+        <div class="kg num" id="m-kg">${fmt1(mWeight)}</div>
+        <div class="m-status" id="m-st" style="color:var(--muted)">kg · aguardando animal</div>
+      </div>
+      <div class="m-card">
+        <div class="field"><label>Lote</label><select id="m-lote">${LOTES.map(l => `<option ${l.id === "L-12" ? "selected" : ""}>${l.id} · ${l.raca}</option>`).join("")}</select></div>
+        <div class="field" style="margin-top:10px"><label>Brinco (leitura ou digitação)</label><input id="m-brinco" value="NC-0201"></div>
+      </div>
+      <button class="btn big-btn" id="m-ler">⚖️ Ler peso</button>
+      <button class="btn acai big-btn" id="m-salvar" disabled>Salvar pesagem</button>
+      ${mPend ? `<div class="offline">📴 Sem sinal · ${mPend} pesagem(ns) guardada(s) no celular</div>` : ""}`,
+    lotes: () => LOTES.map(l => `
+      <div class="m-card">
+        <div style="display:flex;justify-content:space-between"><b>${l.id}</b><span class="tag ${l.pesados === l.total ? "green" : "amber"}">${l.pesados}/${l.total} pesados</span></div>
+        <div class="unit" style="color:var(--muted);font-size:13px;margin:4px 0 8px">${l.raca} · média ${l.media} kg (${fmt1(l.media / ARROBA_KG)} @)</div>
+        <div class="track">${Array.from({ length: l.total }, (_, i) => `<span class="${i < l.pesados ? "on" : ""}"></span>`).join("")}</div>
+      </div>`).join(""),
+    sync: () => `
+      <div class="m-card">
+        <b>Sincronização com o Agropeso</b>
+        <div class="m-list" style="margin-top:8px">
+          <div class="m-item"><span>Pesagens no celular</span><b class="num">${mPend}</b></div>
+          <div class="m-item"><span>Última sincronização</span><b>hoje, 06:12</b></div>
+          <div class="m-item"><span>Conexão</span><b>${mPend ? "📴 sem sinal" : "📶 online"}</b></div>
+        </div>
+      </div>
+      <button class="btn big-btn" id="m-sync" ${mPend ? "" : "disabled"}>🔄 Sincronizar agora</button>`,
+  };
+  function mView(v) {
+    $$(".m-tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.m === v));
+    $("#m-title").textContent = { pesar: "Pesagem", lotes: "Lotes", sync: "Sincronizar" }[v];
+    $("#m-body").innerHTML = M[v]();
+    if (v === "pesar") {
+      $("#m-ler").onclick = () => {
+        $("#m-ler").disabled = true; $("#m-st").textContent = "kg · estabilizando…"; $("#m-st").style.color = "var(--amber)";
+        const target = 380 + Math.random() * 120; let t = 0;
+        const iv = setInterval(() => {
+          t++; mWeight = t < 10 ? target * Math.min(1, t / 4) + (10 - t) * (Math.random() * 5 - 2.5) : target;
+          $("#m-kg").textContent = fmt1(Math.max(0, mWeight));
+          if (t >= 10) { clearInterval(iv); $("#m-st").textContent = `kg · estável · ${fmt1(target / ARROBA_KG)} @`; $("#m-st").style.color = "var(--green)"; $("#m-salvar").disabled = false; $("#m-ler").disabled = false; }
+        }, 120);
+      };
+      $("#m-salvar").onclick = () => {
+        const lote = LOTES[$("#m-lote").selectedIndex];
+        if (lote.pesados < lote.total) lote.pesados++;
+        mPend++; mWeight = 0;
+        toast(`Pesagem de ${$("#m-brinco").value} salva no celular`);
+        mView("pesar");
+      };
+    }
+    if (v === "sync") $("#m-sync").onclick = () => {
+      $("#m-sync").disabled = true; $("#m-sync").textContent = "Enviando…";
+      setTimeout(() => { toast(`${mPend} pesagem(ns) enviada(s) para o Agropeso`); mPend = 0; mView("sync"); }, 1200);
+    };
+  }
+  $$(".m-tabbar button").forEach(b => b.onclick = () => mView(b.dataset.m));
+  mView("pesar");
+</script>
+</body>
+</html>
