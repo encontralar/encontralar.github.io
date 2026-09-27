@@ -13,7 +13,8 @@ import { ProdutoCard } from "@/components/ui/produto-card";
 import { Secao } from "@/components/ui/secao";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/components/ui/toast";
-import { IconeCategoria, IconeRaca } from "@/components/ui/icone-produto";
+import { IconeCategoria } from "@/components/ui/icone-produto";
+import { FotoGado } from "@/components/gado/foto-gado";
 
 const FILTROS: ("Todos" | Categoria)[] = ["Todos", ...CATEGORIAS.map((c) => c.nome)];
 
@@ -151,7 +152,14 @@ export default function Home() {
 
         {/* Gado */}
         <section className="mt-12">
-          <div className="rounded-3xl bg-gradient-to-br from-noite via-acai-950 to-acai-900 text-white p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center overflow-hidden relative">
+          <div className="rounded-3xl bg-noite text-white p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center overflow-hidden relative isolate">
+            <FotoGado
+              nome="pasto-palmeiras"
+              alt=""
+              sizes="100vw"
+              className="absolute inset-0 -z-10 w-full h-full object-[center_40%]"
+            />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-noite via-noite/90 to-acai-950/60" />
             <div className="lg:col-span-5 relative">
               <Badge variant="noite" className="border border-ouro-500/40" icon={<Scale size={12} />}>Pesado no Agropeso</Badge>
               <h2 className="text-2xl sm:text-3xl font-black mt-3">
@@ -178,11 +186,17 @@ export default function Home() {
             </div>
             <div className="lg:col-span-7 grid sm:grid-cols-3 gap-3 relative">
               {LOTES.map((l) => (
-                <div key={l.id} className="bg-white/5 border border-white/10 rounded-2xl p-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-ouro-400">Lote {l.id}</span>
-                    <IconeRaca raca={l.raca} size={22} className="text-ouro-400" />
+                <Link key={l.id} href="/gado/" className="group bg-noite/70 backdrop-blur border border-white/10 rounded-2xl overflow-hidden hover:border-ouro-500/50 transition-colors">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <FotoGado
+                      nome={l.foto}
+                      alt={`Lote ${l.id}, ${l.raca}`}
+                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 100vw"
+                      className="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span className="absolute left-2.5 top-2.5 bg-noite/80 text-ouro-400 text-[11px] font-bold px-2 py-0.5 rounded-md">Lote {l.id}</span>
                   </div>
+                  <div className="p-4">
                   <p className="font-bold mt-1">{l.raca}</p>
                   <p className="text-xs text-white/60">{l.cabecas} cabeças · {l.sexo}</p>
                   <div className="mt-3 pt-3 border-t border-white/10">
@@ -191,7 +205,8 @@ export default function Home() {
                       {kg(l.pesoMedioKg)} <span className="text-sm text-ouro-400">{arrobas(l.pesoMedioKg)}</span>
                     </p>
                   </div>
-                </div>
+                  </div>
+                </Link>
               ))}
             </div>
           </div>

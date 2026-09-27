@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import clsx from "clsx";
-import { Scale, MapPin, CalendarCheck, MessageCircle, Tag, Info } from "lucide-react";
+import { Scale, MapPin, CalendarCheck, MessageCircle, Tag, Info, Camera, Search, Handshake, Truck } from "lucide-react";
 import { LOTES, REFERENCIA, type Lote } from "@/lib/gado";
 import { ARROBA_KG, arrobas, brl, kg } from "@/lib/format";
 import { linkWhatsApp } from "@/lib/tenant";
 import { Badge } from "@/components/ui/badge";
 import { Quantidade } from "@/components/ui/quantidade";
-import { IconeRaca } from "@/components/ui/icone-produto";
+import { FotoGado } from "@/components/gado/foto-gado";
+import { GaleriaGado } from "@/components/gado/galeria";
 
 function valorLote(l: Lote, cabecas: number) {
   const p = REFERENCIA[l.raca];
@@ -22,18 +23,43 @@ export default function Gado() {
 
   return (
     <main className="pb-8">
-      <section className="bg-gradient-to-br from-noite via-acai-950 to-acai-900 text-white px-4 sm:px-6 lg:px-12 py-10">
-        <Badge variant="noite" className="border border-ouro-500/40" icon={<Scale size={12} />}>Pesagem registrada no Agropeso</Badge>
-        <h1 className="text-3xl sm:text-4xl font-black mt-3">
-          Gado da <span className="texto-ouro font-marca">Nova Canaã</span>
-        </h1>
-        <p className="text-sm text-white/70 mt-2 max-w-2xl">
-          Nelore mestiço com Zebu e Girolando, criados a pasto. Cada lote mostra o peso médio da última pesagem na balança do
-          sítio. O valor final é combinado com o sítio.
-        </p>
+      <section className="relative isolate overflow-hidden bg-noite text-white">
+        <FotoGado
+          nome="pasto-palmeiras"
+          alt="Gado da Nova Canaã no pasto entre palmeiras"
+          sizes="100vw"
+          prioridade
+          className="absolute inset-0 -z-10 w-full h-full object-[center_40%]"
+        />
+        <div className="absolute inset-0 -z-10 bg-noite/50 sm:bg-transparent" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-noite via-noite/85 to-noite/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-acai-950/90 via-transparent to-transparent" />
+        <div className="px-4 sm:px-6 lg:px-12 pt-12 pb-16 lg:pt-20 lg:pb-24 max-w-3xl">
+          <Badge variant="noite" className="border border-ouro-500/40" icon={<Scale size={12} />}>Pesagem registrada no Agropeso</Badge>
+          <h1 className="text-3xl sm:text-5xl font-black mt-4 leading-[1.08]">
+            Gado da <span className="texto-ouro font-marca">Nova Canaã</span>
+          </h1>
+          <p className="font-bold text-ouro-300 mt-4">Gado pesado e identificado, criado a pasto.</p>
+          <p className="text-sm sm:text-base text-white/75 mt-1.5 leading-relaxed">
+            Nelore mestiço com Zebu e Girolando. Cada lote mostra o peso médio da última pesagem na balança do sítio; o valor
+            final é combinado diretamente com o produtor.
+          </p>
+          <dl className="flex flex-wrap gap-x-8 gap-y-3 mt-7">
+            {[
+              [String(LOTES.reduce((t, l) => t + l.cabecas, 0)), "cabeças disponíveis"],
+              [String(LOTES.length), "lotes à venda"],
+              ["100%", "com brinco e pesagem"],
+            ].map(([v, r]) => (
+              <div key={r}>
+                <dt className="text-2xl sm:text-3xl font-black text-ouro-400">{v}</dt>
+                <dd className="text-xs text-white/60">{r}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
-      <div className="px-4 sm:px-6 lg:px-12 -mt-6 grid lg:grid-cols-12 gap-6 items-start">
+      <div className="px-4 sm:px-6 lg:px-12 -mt-8 relative grid lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 space-y-3">
           {LOTES.map((l) => {
             const ativo = sel.id === l.id;
@@ -45,14 +71,26 @@ export default function Gado() {
                   setCabecas(l.cabecas);
                 }}
                 className={clsx(
-                  "w-full text-left bg-white rounded-2xl border p-5 transition-all",
+                  "group w-full text-left bg-white rounded-2xl border overflow-hidden transition-all flex flex-col sm:flex-row",
                   ativo ? "border-acai-600 ring-2 ring-acai-100 shadow-md" : "border-linha hover:border-acai-200"
                 )}
               >
+                <div className="relative sm:w-56 shrink-0 aspect-[16/10] sm:aspect-auto overflow-hidden bg-noite-800">
+                  <FotoGado
+                    nome={l.foto}
+                    alt={`Lote ${l.id}, ${l.raca}`}
+                    sizes="(min-width: 640px) 224px, 100vw"
+                    className="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3 top-3 bg-noite/80 backdrop-blur text-ouro-400 text-[11px] font-bold px-2 py-1 rounded-lg">
+                    Lote {l.id}
+                  </span>
+                  <span className="absolute left-3 bottom-3 flex items-center gap-1 text-[10px] text-white/90 bg-noite/60 backdrop-blur px-2 py-0.5 rounded-md">
+                    <Camera size={11} /> Foto do lote
+                  </span>
+                </div>
+                <div className="flex-1 p-5">
                 <div className="flex items-start gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-noite flex items-center justify-center text-ouro-400 shrink-0">
-                    <IconeRaca raca={l.raca} size={28} />
-                  </div>
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-black">Lote {l.id}</span>
@@ -83,6 +121,7 @@ export default function Gado() {
                     <p className="text-[10px] uppercase tracking-wider text-cinza">Lote inteiro</p>
                     <p className="font-black">{brl(valorLote(l, l.cabecas))}</p>
                   </div>
+                </div>
                 </div>
               </button>
             );
@@ -118,6 +157,42 @@ export default function Gado() {
           </p>
         </aside>
       </div>
+
+      <section className="px-4 sm:px-6 lg:px-12 mt-14">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-acai-600">Direto do pasto</span>
+            <h2 className="text-2xl font-black mt-1">Conheça a criação</h2>
+            <p className="text-sm text-cinza mt-1">Fotos reais da Nova Canaã, feitas pelo sítio.</p>
+          </div>
+        </div>
+        <GaleriaGado />
+      </section>
+
+      <section className="px-4 sm:px-6 lg:px-12 mt-14">
+        <h2 className="text-2xl font-black">Como funciona a negociação</h2>
+        <ol className="grid md:grid-cols-3 gap-3 mt-5">
+          {[
+            [Search, "Escolha o lote", "Veja raça, idade, peso médio e arrobas da última pesagem."],
+            [Handshake, "Converse com o sítio", "Peça a proposta pelo WhatsApp e agende uma visita ao pasto."],
+            [Truck, "Pesagem e retirada", "Os animais são pesados no dia, com o valor final fechado na balança."],
+          ].map(([Icon, titulo, texto], i) => {
+            const I = Icon as typeof Search;
+            return (
+              <li key={titulo as string} className="bg-white rounded-2xl border border-linha p-5 flex gap-4">
+                <div className="w-11 h-11 rounded-xl bg-noite text-ouro-400 flex items-center justify-center shrink-0">
+                  <I size={20} />
+                </div>
+                <div>
+                  <p className="text-[11px] font-bold text-acai-600">Passo {i + 1}</p>
+                  <p className="font-bold">{titulo as string}</p>
+                  <p className="text-sm text-cinza mt-0.5">{texto as string}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
     </main>
   );
 }
