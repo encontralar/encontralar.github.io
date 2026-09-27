@@ -1,8 +1,7 @@
-# Endereço — Didática Açaí
+# Tenant — Sítio Fazenda Nova Canaã
 
-## CAD Brasília
-
-- **Local:** Sítio Fazenda Nova Canaã
+- **Slug:** `sitio-fazenda-nova-canaa`
+- **Unidade:** CAD Brasília
 - **Endereço:** Estrada do Aeroporto, km 2, MD
 
 ## Produtos
@@ -15,3 +14,5 @@
 - Mari
 - Cacauí
 - Castanha-do-amazonas
+- Jaca
+- Limão
