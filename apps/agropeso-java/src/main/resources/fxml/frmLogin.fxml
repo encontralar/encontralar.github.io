@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.net.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="fundo" prefHeight="222.0" prefWidth="479.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.frmLoginController">
+    <children>
+      <Pane prefHeight="202.0" prefWidth="326.0">
+         <children>
+            <Pane layoutX="92.0" layoutY="12.0" prefHeight="178.0" prefWidth="248.0">
+               <children>
+                      <VBox alignment="TOP_CENTER" layoutX="26.0" prefHeight="175.0" prefWidth="250.0" spacing="10.0">
+                          <children>
+                              <Label alignment="CENTER" prefHeight="17.0" prefWidth="175.0" text="GERENCIADOR DE CORTE" />
+                              <GridPane alignment="CENTER" prefHeight="85.0" prefWidth="200.0">
+                                  <children>
+                                      <TextField fx:id="CIusuario" prefHeight="25.0" prefWidth="250.0" promptText="Seu Login" text="" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                      <PasswordField fx:id="CIsenha" prefHeight="25.0" prefWidth="219.0" promptText="Sua Senha" text="" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                  </children>
+                                  <columnConstraints>
+                                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="286.0" minWidth="0.0" prefWidth="52.0" />
+                                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="439.0" minWidth="10.0" prefWidth="439.0" />
+                                  </columnConstraints>
+                                  <rowConstraints>
+                                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints />
+                                  </rowConstraints>
+                              </GridPane>
+                              <StackPane prefHeight="-1.0" prefWidth="-1.0">
+                                  <children>
+                                      <Button fx:id="closeButton" alignment="CENTER" cancelButton="true" defaultButton="true" mnemonicParsing="false" onAction="#btnFecharAction" text="Cancelar" StackPane.alignment="CENTER_LEFT" />
+                                  </children>
+                                  <children>
+                                      <Button fx:id="btnLogin" alignment="CENTER" defaultButton="true" mnemonicParsing="false" onAction="#btnLogar" prefHeight="25.0" prefWidth="75.0" text="Acessar" StackPane.alignment="CENTER_RIGHT" />
+                                  </children>
+                              </StackPane>
+                              <Label fx:id="lblRetorno" layoutX="80.0" layoutY="200.0" textFill="RED" />
+                          </children>
+                      </VBox>
+               </children>
+            </Pane>
+         </children>
+      </Pane>
+    </children>
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+    <stylesheets>
+        <URL value="@../css/login.css" />
+    </stylesheets>
+</StackPane>
