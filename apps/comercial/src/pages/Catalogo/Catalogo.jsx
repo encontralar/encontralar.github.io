@@ -4,14 +4,18 @@ import { FiSearch, FiGrid, FiList, FiShoppingCart } from 'react-icons/fi';
 import './Catalogo.css';
 
 const products = [
-  { id: 1, name: 'Açaí Premium 10L', price: 'R$ 89,90', category: 'Açaí', stock: 120, img: '🫐' },
-  { id: 2, name: 'Polpa de Cupuaçu 5kg', price: 'R$ 45,00', category: 'Polpas', stock: 85, img: '🍈' },
-  { id: 3, name: 'Castanha do Pará 1kg', price: 'R$ 62,00', category: 'Castanhas', stock: 200, img: '🥜' },
-  { id: 4, name: 'Farinha de Mandioca 5kg', price: 'R$ 28,00', category: 'Farinhas', stock: 340, img: '🌾' },
-  { id: 5, name: 'Tucumã Descascado 1kg', price: 'R$ 35,00', category: 'Frutas', stock: 60, img: '🍊' },
-  { id: 6, name: 'Guaraná em Pó 500g', price: 'R$ 55,00', category: 'Suplementos', stock: 90, img: '☕' },
-  { id: 7, name: 'Pimenta de Cheiro kg', price: 'R$ 18,00', category: 'Temperos', stock: 150, img: '🌶️' },
-  { id: 8, name: 'Tapioca Granulada 1kg', price: 'R$ 12,00', category: 'Farinhas', stock: 500, img: '⚪' },
+  { id: 1, name: 'Polpa de Açaí 1kg', price: 'R$ 15,00', category: 'Açaí', stock: 420, img: '🫐' },
+  { id: 2, name: 'Cacau em amêndoa 1kg', price: 'R$ 24,00', category: 'Cacau', stock: 180, img: '🍫' },
+  { id: 3, name: 'Cacauí 1kg', price: 'R$ 20,00', category: 'Cacau', stock: 40, img: '🌿' },
+  { id: 4, name: 'Polpa de Cupuaçu 1kg', price: 'R$ 22,30', category: 'Polpas', stock: 160, img: '🍈' },
+  { id: 5, name: 'Castanha-do-amazonas 1kg', price: 'R$ 23,00', category: 'Castanhas', stock: 310, img: '🥜' },
+  { id: 6, name: 'Tucumã 1kg', price: 'R$ 18,00', category: 'Frutas', stock: 18, img: '🍊' },
+  { id: 7, name: 'Mari 1kg', price: 'R$ 12,00', category: 'Frutas', stock: 55, img: '🟡' },
+  { id: 8, name: 'Manga (caixa 20kg)', price: 'R$ 60,00', category: 'Frutas', stock: 35, img: '🥭' },
+  { id: 9, name: 'Jaca (unidade)', price: 'R$ 15,00', category: 'Frutas', stock: 28, img: '🍈' },
+  { id: 10, name: 'Limão (saco 20kg)', price: 'R$ 45,00', category: 'Frutas', stock: 50, img: '🍋' },
+  { id: 11, name: 'Gado Nelore x Zebu (cabeça)', price: 'Sob consulta', category: 'Gado', stock: 12, img: '🐂' },
+  { id: 12, name: 'Gado Girolando (cabeça)', price: 'Sob consulta', category: 'Gado', stock: 8, img: '🐄' },
 ];
 
 export default function Catalogo() {

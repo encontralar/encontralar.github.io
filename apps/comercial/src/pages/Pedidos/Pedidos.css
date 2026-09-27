@@ -165,10 +165,6 @@
     flex-direction: column;
   }
 }
-  border-radius: 0.75rem;
-  border: 1px solid var(--gray-200);
-  padding: 1.5rem;
-}
 
 .new-order-form h3 {
   display: flex;

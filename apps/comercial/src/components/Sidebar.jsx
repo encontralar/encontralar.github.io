@@ -29,8 +29,8 @@ export default function Sidebar() {
     <aside className="sidebar">
       <div className="sidebar-logo">
         <FiPackage size={28} />
-        <span>Distribuidora</span>
-        <small>Manaus</small>
+        <span>Nova Canaã</span>
+        <small>AgroFlow · CAD Brasília</small>
       </div>
       <nav className="sidebar-nav">
         {links.map((link) => (
