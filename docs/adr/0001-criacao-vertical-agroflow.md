@@ -25,7 +25,7 @@ O tenant vende frutas, castanha e gado, e usa o Agropeso para a gestão do gado.
    - `kattegatcorp/erp` (`apps/agp/` + `modules/agro/`) → `apps/agro-erp/`.
    - `e-commerce` `packages/didactic-acai/` → `apps/comercial/`; `tenants/` → `tenants/`.
 3. **Tenants em `tenants/<slug>/`**, no padrão do `workmed`.
-4. **Remoção nas origens:** `apps/comercial` sai do `e-commerce` (absorção descartada) e o `research` passa a apontar para o `agroflow`; `modules/agro` é removido do `kattegatcorp/erp`; `rlv-projects/agropeso_java` é arquivado com um aviso de migração.
+4. **Remoção nas origens:** `apps/comercial` sai do `e-commerce` (absorção descartada) e o `research` passa a apontar para o `agroflow`; `modules/agro` é removido do `kattegatcorp/erp`; `rlv-projects/agropeso_java` foi deletado no GitHub (`gh repo delete rlv-projects/agropeso_java --yes`), depois de conferir que os 8 commits e a árvore estão em `apps/agropeso-java/`. A única issue (#1, testes e CI) foi recriada como chronokairo/agroflow#1.
 
 ## 3. Débitos técnicos
 
