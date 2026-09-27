@@ -19,7 +19,10 @@ export function Rodape() {
         <p className="text-xs text-white/40 md:text-right">
           Protótipo · preços e pedidos ilustrativos
           <br />
-          Plataforma <span className="text-white/60 font-semibold">AgroFlow</span> by ChronoKairo
+          Plataforma <span className="text-white/60 font-semibold">AgroFlow</span> by{" "}
+          <span className="text-white/60 font-semibold">Chronokairo</span>
+          <br />
+          AgroFlow — gestão e vendas para produtores rurais
         </p>
       </div>
     </footer>

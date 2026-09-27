@@ -11,11 +11,10 @@ import { toast } from "@/components/ui/toast";
 import { IconeProduto } from "@/components/ui/icone-produto";
 
 const VENDAS_MES = [
-  { nome: "Açaí", valor: 18600 },
+  { nome: "Açaí & Polpas", valor: 22170 },
   { nome: "Gado", valor: 14700 },
-  { nome: "Castanha", valor: 7130 },
-  { nome: "Cacau", valor: 4320 },
-  { nome: "Cupuaçu", valor: 3570 },
+  { nome: "Cacau & Castanhas", valor: 11450 },
+  { nome: "Frutas", valor: 4200 },
 ];
 
 const corEtapa = { Recebido: "ouro", Separando: "acai", "Saiu para entrega": "noite", Entregue: "mata" } as const;
@@ -24,7 +23,7 @@ export default function Painel() {
   const pedidos = pedidosStore.use();
   const abertos = pedidos.filter((p) => p.etapa !== "Entregue");
   const hoje = pedidos.filter((p) => p.data.startsWith("Hoje"));
-  const baixo = PRODUTOS.filter((p) => !p.sobConsulta && p.estoque < 40);
+  const baixo = PRODUTOS.filter((p) => p.estoque < 40);
   const max = Math.max(...VENDAS_MES.map((v) => v.valor));
 
   const kpis = [

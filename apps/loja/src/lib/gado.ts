@@ -10,13 +10,18 @@ export interface Lote {
   idade: string;
   pasto: string;
   ultimaPesagem: string;
-  produtoId: string;
 }
 
+/** Valor de referência por raça; o preço final é negociado com o sítio. */
+export const REFERENCIA: Record<Raca, { preco: number; unidade: "arroba" | "cabeça" }> = {
+  "Nelore x Zebu": { preco: 310, unidade: "arroba" },
+  Girolando: { preco: 5600, unidade: "cabeça" },
+};
+
 export const LOTES: Lote[] = [
-  { id: "L-11", raca: "Nelore x Zebu", sexo: "Machos", cabecas: 12, pesoMedioKg: 468, idade: "24–30 meses", pasto: "Pasto 3", ultimaPesagem: "25/09", produtoId: "gado-nelore" },
-  { id: "L-12", raca: "Girolando", sexo: "Fêmeas", cabecas: 8, pesoMedioKg: 402, idade: "18–24 meses", pasto: "Pasto 1", ultimaPesagem: "27/09", produtoId: "gado-girolando" },
-  { id: "L-13", raca: "Nelore x Zebu", sexo: "Misto", cabecas: 14, pesoMedioKg: 431, idade: "20–26 meses", pasto: "Pasto 4", ultimaPesagem: "20/09", produtoId: "gado-nelore" },
+  { id: "L-11", raca: "Nelore x Zebu", sexo: "Machos", cabecas: 12, pesoMedioKg: 468, idade: "24–30 meses", pasto: "Pasto 3", ultimaPesagem: "25/09" },
+  { id: "L-12", raca: "Girolando", sexo: "Fêmeas", cabecas: 8, pesoMedioKg: 402, idade: "18–24 meses", pasto: "Pasto 1", ultimaPesagem: "27/09" },
+  { id: "L-13", raca: "Nelore x Zebu", sexo: "Misto", cabecas: 14, pesoMedioKg: 431, idade: "20–26 meses", pasto: "Pasto 4", ultimaPesagem: "20/09" },
 ];
 
 export interface Pesagem {

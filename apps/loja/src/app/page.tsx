@@ -13,9 +13,9 @@ import { ProdutoCard } from "@/components/ui/produto-card";
 import { Secao } from "@/components/ui/secao";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/components/ui/toast";
-import { IconeCategoria, IconeProduto } from "@/components/ui/icone-produto";
+import { IconeCategoria, IconeRaca } from "@/components/ui/icone-produto";
 
-const FILTROS: ("Todos" | Categoria)[] = ["Todos", "Açaí", "Cacau", "Polpas", "Frutas", "Castanhas"];
+const FILTROS: ("Todos" | Categoria)[] = ["Todos", ...CATEGORIAS.map((c) => c.nome)];
 
 export default function Home() {
   const router = useRouter();
@@ -23,7 +23,7 @@ export default function Home() {
   const [filtro, setFiltro] = useState<(typeof FILTROS)[number]>("Todos");
   const [copiado, setCopiado] = useState(false);
 
-  const vitrine = PRODUTOS.filter((p) => !p.sobConsulta && (filtro === "Todos" || p.categoria === filtro));
+  const vitrine = PRODUTOS.filter((p) => (filtro === "Todos" || p.categoria === filtro));
 
   return (
     <div className="pb-4">
@@ -36,12 +36,12 @@ export default function Home() {
               Colheita desta semana
             </Badge>
             <h1 className="mt-4 text-3xl sm:text-4xl xl:text-5xl font-black leading-[1.08]">
-              Açaí, cacau e frutas <br className="hidden sm:block" />
+              Açaí, cacau, frutas e castanhas <br className="hidden sm:block" />
               <span className="texto-ouro font-marca">direto do sítio pra você.</span>
             </h1>
             <p className="text-sm lg:text-base text-white/70 mt-4 max-w-xl leading-relaxed">
-              Da colheita à sua porta em {TENANT.prazoEntrega}. Polpa batida no dia, cacau seco ao sol, castanha
-              selecionada e gado pesado na balança.
+              Açaí batido no dia, cacau seco ao sol, frutas da colheita e castanhas selecionadas. Da Nova Canaã
+              para a sua mesa em {TENANT.prazoEntrega}.
             </p>
 
             <form
@@ -108,18 +108,18 @@ export default function Home() {
         {/* Categorias */}
         <section className="mt-10">
           <Secao titulo="Do nosso sítio" subtitulo="Tudo produzido e colhido na Nova Canaã" href="/produtos/" acao="Ver produtos" />
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {CATEGORIAS.map((c) => (
               <Link
                 key={c.nome}
-                href={c.nome === "Gado" ? "/gado/" : `/produtos/?categoria=${encodeURIComponent(c.nome)}`}
+                href={`/produtos/?categoria=${encodeURIComponent(c.nome)}`}
                 className="bg-white p-4 rounded-2xl border border-linha flex flex-col items-center text-center card-hover-effect group"
               >
                 <div className="w-12 h-12 rounded-xl bg-acai-50 group-hover:bg-noite text-acai-700 group-hover:text-ouro-400 flex items-center justify-center mb-2 transition-colors">
                   <IconeCategoria categoria={c.nome} />
                 </div>
                 <span className="text-sm font-bold text-tinta group-hover:text-acai-700">{c.nome}</span>
-                <span className="text-[11px] text-cinza mt-0.5 hidden sm:block">{c.descricao}</span>
+                <span className="text-xs text-cinza mt-0.5">{c.descricao}</span>
               </Link>
             ))}
           </div>
@@ -127,7 +127,7 @@ export default function Home() {
 
         {/* Vitrine */}
         <section className="mt-10">
-          <Secao titulo="Pra pedir hoje" subtitulo={`Entrega ${TENANT.prazoEntrega} na cidade`} href="/produtos/" acao="Catálogo completo" />
+          <Secao titulo="Pra pedir hoje" subtitulo={`Produtos disponíveis para entrega ${TENANT.prazoEntrega}`} href="/produtos/" acao="Catálogo completo" />
           <div className="flex gap-2 overflow-x-auto no-scrollbar pb-3">
             {FILTROS.map((f) => (
               <button
@@ -157,8 +157,9 @@ export default function Home() {
               <h2 className="text-2xl sm:text-3xl font-black mt-3">
                 Gado <span className="texto-ouro">Nelore x Zebu</span> e <span className="texto-ouro">Girolando</span>
               </h2>
-              <p className="text-sm text-white/70 mt-3 leading-relaxed">
-                Todo animal tem brinco e peso registrados na balança do sítio. Você vê o peso médio e as arrobas de cada lote
+              <p className="font-bold text-ouro-300 mt-3">Gado pesado e identificado na Nova Canaã.</p>
+              <p className="text-sm text-white/70 mt-1.5 leading-relaxed">
+                Cada animal possui identificação e pesagem registrada. Consulte os lotes disponíveis, peso médio e arrobas
                 antes de negociar.
               </p>
               <div className="flex flex-wrap gap-2.5 mt-5">
@@ -180,7 +181,7 @@ export default function Home() {
                 <div key={l.id} className="bg-white/5 border border-white/10 rounded-2xl p-4">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-ouro-400">Lote {l.id}</span>
-                    <IconeProduto id={l.produtoId} size={22} className="text-ouro-400" />
+                    <IconeRaca raca={l.raca} size={22} className="text-ouro-400" />
                   </div>
                   <p className="font-bold mt-1">{l.raca}</p>
                   <p className="text-xs text-white/60">{l.cabecas} cabeças · {l.sexo}</p>

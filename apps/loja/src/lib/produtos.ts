@@ -1,4 +1,4 @@
-export type Categoria = "Açaí" | "Cacau" | "Polpas" | "Frutas" | "Castanhas" | "Gado";
+export type Categoria = "Açaí & Polpas" | "Cacau & Castanhas" | "Frutas";
 
 export interface Produto {
   id: string;
@@ -16,23 +16,19 @@ export interface Produto {
   descricao: string;
   safra: string;
   destaque?: boolean;
-  sobConsulta?: boolean;
 }
 
-export const CATEGORIAS: { nome: Categoria; emoji: string; descricao: string }[] = [
-  { nome: "Açaí", emoji: "🫐", descricao: "Polpa batida no dia" },
-  { nome: "Cacau", emoji: "🍫", descricao: "Amêndoa e cacauí" },
-  { nome: "Polpas", emoji: "🥤", descricao: "Congeladas, 1 kg" },
-  { nome: "Frutas", emoji: "🥭", descricao: "In natura, da colheita" },
-  { nome: "Castanhas", emoji: "🌰", descricao: "Castanha-do-amazonas" },
-  { nome: "Gado", emoji: "🐂", descricao: "Nelore x Zebu e Girolando" },
+export const CATEGORIAS: { nome: Categoria; descricao: string }[] = [
+  { nome: "Açaí & Polpas", descricao: "Polpas batidas e congeladas" },
+  { nome: "Cacau & Castanhas", descricao: "Amêndoas, cacauí e castanha-do-amazonas" },
+  { nome: "Frutas", descricao: "In natura, direto da colheita" },
 ];
 
 export const PRODUTOS: Produto[] = [
   {
     id: "acai-polpa",
     nome: "Polpa de Açaí Grosso",
-    categoria: "Açaí",
+    categoria: "Açaí & Polpas",
     preco: 15,
     unidade: "kg",
     passo: 1,
@@ -48,7 +44,7 @@ export const PRODUTOS: Produto[] = [
   {
     id: "acai-balde",
     nome: "Açaí Balde 10 kg (revenda)",
-    categoria: "Açaí",
+    categoria: "Açaí & Polpas",
     preco: 135,
     unidade: "balde",
     passo: 1,
@@ -63,7 +59,7 @@ export const PRODUTOS: Produto[] = [
   {
     id: "cacau-amendoa",
     nome: "Cacau em Amêndoa",
-    categoria: "Cacau",
+    categoria: "Cacau & Castanhas",
     preco: 24,
     unidade: "kg",
     passo: 1,
@@ -78,7 +74,7 @@ export const PRODUTOS: Produto[] = [
   {
     id: "cacaui",
     nome: "Cacauí",
-    categoria: "Cacau",
+    categoria: "Cacau & Castanhas",
     preco: 20,
     unidade: "kg",
     passo: 1,
@@ -92,7 +88,7 @@ export const PRODUTOS: Produto[] = [
   {
     id: "cupuacu-polpa",
     nome: "Polpa de Cupuaçu",
-    categoria: "Polpas",
+    categoria: "Açaí & Polpas",
     preco: 22.3,
     unidade: "kg",
     passo: 1,
@@ -177,7 +173,7 @@ export const PRODUTOS: Produto[] = [
   {
     id: "castanha",
     nome: "Castanha-do-amazonas",
-    categoria: "Castanhas",
+    categoria: "Cacau & Castanhas",
     preco: 23,
     unidade: "kg",
     passo: 1,
@@ -188,37 +184,6 @@ export const PRODUTOS: Produto[] = [
     descricao: "Castanha selecionada e seca. Disponível com casca; descascada sob encomenda.",
     safra: "Jan–abr",
     destaque: true,
-  },
-  {
-    id: "gado-nelore",
-    nome: "Gado Nelore x Zebu",
-    categoria: "Gado",
-    preco: 310,
-    unidade: "arroba",
-    passo: 1,
-    estoque: 12,
-    emoji: "🐂",
-    tons: ["#0B0710", "#4C0763"],
-    resumo: "Lotes pesados na balança do sítio",
-    descricao:
-      "Nelore mestiço com Zebu, criado a pasto. Todo animal é pesado no Agropeso, com brinco, peso e arrobas registrados. Venda por lote, negociada com o sítio.",
-    safra: "Lotes disponíveis",
-    sobConsulta: true,
-  },
-  {
-    id: "gado-girolando",
-    nome: "Gado Girolando",
-    categoria: "Gado",
-    preco: 5600,
-    unidade: "cabeça",
-    passo: 1,
-    estoque: 8,
-    emoji: "🐄",
-    tons: ["#0B0710", "#5E0A84"],
-    resumo: "Aptidão leiteira",
-    descricao: "Girolando para leite, com histórico de pesagem no Agropeso. Venda por cabeça ou por lote, negociada com o sítio.",
-    safra: "Lotes disponíveis",
-    sobConsulta: true,
   },
 ];
 

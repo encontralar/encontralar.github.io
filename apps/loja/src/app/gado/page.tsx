@@ -3,24 +3,22 @@
 import { useState } from "react";
 import clsx from "clsx";
 import { Scale, MapPin, CalendarCheck, MessageCircle, Tag, Info } from "lucide-react";
-import { LOTES, type Lote } from "@/lib/gado";
-import { getProduto } from "@/lib/produtos";
+import { LOTES, REFERENCIA, type Lote } from "@/lib/gado";
 import { ARROBA_KG, arrobas, brl, kg } from "@/lib/format";
 import { linkWhatsApp } from "@/lib/tenant";
 import { Badge } from "@/components/ui/badge";
 import { Quantidade } from "@/components/ui/quantidade";
-import { IconeProduto } from "@/components/ui/icone-produto";
+import { IconeRaca } from "@/components/ui/icone-produto";
 
 function valorLote(l: Lote, cabecas: number) {
-  const p = getProduto(l.produtoId);
-  if (!p) return 0;
+  const p = REFERENCIA[l.raca];
   return p.unidade === "arroba" ? (l.pesoMedioKg / ARROBA_KG) * p.preco * cabecas : p.preco * cabecas;
 }
 
 export default function Gado() {
   const [sel, setSel] = useState<Lote>(LOTES[0]);
   const [cabecas, setCabecas] = useState(LOTES[0].cabecas);
-  const produto = getProduto(sel.produtoId);
+  const ref = REFERENCIA[sel.raca];
 
   return (
     <main className="pb-8">
@@ -53,7 +51,7 @@ export default function Gado() {
               >
                 <div className="flex items-start gap-4">
                   <div className="w-14 h-14 rounded-2xl bg-noite flex items-center justify-center text-ouro-400 shrink-0">
-                    <IconeProduto id={l.produtoId} size={28} />
+                    <IconeRaca raca={l.raca} size={28} />
                   </div>
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -102,9 +100,7 @@ export default function Gado() {
           <dl className="space-y-2 text-sm mt-5 pt-4 border-t border-linha">
             <div className="flex justify-between"><dt className="text-cinza">Peso estimado</dt><dd>{kg(sel.pesoMedioKg * cabecas)}</dd></div>
             <div className="flex justify-between"><dt className="text-cinza">Arrobas</dt><dd>{arrobas(sel.pesoMedioKg * cabecas)}</dd></div>
-            {produto && (
-              <div className="flex justify-between"><dt className="text-cinza">Referência</dt><dd>{brl(produto.preco)}/{produto.unidade}</dd></div>
-            )}
+            <div className="flex justify-between"><dt className="text-cinza">Referência</dt><dd>{brl(ref.preco)}/{ref.unidade}</dd></div>
           </dl>
           <div className="flex justify-between font-black text-lg mt-4 pt-4 border-t border-linha">
             <span>Estimativa</span><span className="text-acai-800">{brl(valorLote(sel, cabecas))}</span>
