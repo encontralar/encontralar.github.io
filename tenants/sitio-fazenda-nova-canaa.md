@@ -17,3 +17,7 @@
 - Jaca
 - Limão
 - Gado
+
+## Sistemas
+
+- **Gestão de gado:** Agropeso ([`rlv-projects/agropeso_java`](https://github.com/rlv-projects/agropeso_java)), sistema de frigorífico em JavaFX para animais, procedências, pesagem por balança serial e etiquetas.
