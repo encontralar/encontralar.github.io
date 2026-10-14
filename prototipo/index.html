@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgroFlow · Protótipo — Sítio Fazenda Nova Canaã</title>
+<title>Nova Canaã · Protótipo — Sítio Fazenda Nova Canaã</title>
 <style>
   :root {
     --bg: #f6f4ee;
@@ -195,7 +195,7 @@
 <header class="top">
   <div class="top-inner">
     <div class="brand">
-      <div class="logo">AgroFlow <span>by ChronoKairo</span></div>
+      <div class="logo">Nova Canaã</div>
       <span class="proto">Protótipo</span>
       <div class="tenant">🌱 Sítio Fazenda Nova Canaã · CAD Brasília</div>
     </div>
@@ -213,7 +213,7 @@
 
   <!-- VISÃO GERAL -->
   <section id="geral">
-    <h1>Como o AgroFlow funciona no Sítio Fazenda Nova Canaã</h1>
+    <h1>Como funciona no Sítio Fazenda Nova Canaã</h1>
     <p class="lead">Quatro telas, um sistema. A produção de frutas e o gado ficam no mesmo lugar: o cliente pede pelo WhatsApp ou pela loja, o escritório acompanha pedidos e entregas, e o curral pesa e etiqueta os animais que vão para venda. Clique em cada app para ver como ficaria.</p>
 
     <div class="apps">
@@ -262,7 +262,7 @@
     <p class="lead">Painel do escritório, acessado pelo navegador. Aqui ficam o catálogo do sítio, os pedidos que chegam (da loja e do WhatsApp) e o acompanhamento das entregas.</p>
 
     <div class="browser">
-      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url">https://novacanaa.agroflow.app/<span id="shop-path">painel</span></div></div>
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url">https://novacanaa.com.br/<span id="shop-path">painel</span></div></div>
       <div class="shop">
         <nav class="shop-nav">
           <div class="sep">Sítio Nova Canaã</div>
@@ -439,7 +439,7 @@
 
 </main>
 
-<footer>Protótipo ilustrativo · valores, clientes e pedidos fictícios · AgroFlow by ChronoKairo</footer>
+<footer>Protótipo ilustrativo · valores, clientes e pedidos fictícios · Sítio Fazenda Nova Canaã</footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -582,7 +582,7 @@
         const p = PRODUCTS.find(x => x.id === wa.item);
         addOrder({ cli: "Cliente WhatsApp (92 9xxxx-4411)", itens: `${p.name.split(" (")[0]} ${wa.qtd} ${p.unit}`, canal: "WhatsApp", total: wa.qtd * p.price });
         wa.state = "done";
-        return waBot(`Pedido confirmado! 🎉 Número *#${orders[0].n}*.\nVou te avisar aqui quando sair para entrega. Chave Pix: novacanaa@agroflow.app`, ["🔁 Novo pedido"]);
+        return waBot(`Pedido confirmado! 🎉 Número *#${orders[0].n}*.\nVou te avisar aqui quando sair para entrega. Chave Pix: pix@novacanaa.com.br`, ["🔁 Novo pedido"]);
       }
       wa.state = "menu";
       return waBot("Tudo bem, pedido cancelado. Posso ajudar com outra coisa?", MENU);

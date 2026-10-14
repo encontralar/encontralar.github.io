@@ -1,6 +1,6 @@
-# Tenants — ChronoKairo AgroFlow
+# Clientes
 
-Uma pasta por tenant, com nome igual ao slug.
+Uma pasta por cliente, com nome igual ao slug.
 
 | # | Slug | Tenant | Unidade |
 | :---: | :--- | :--- | :--- |

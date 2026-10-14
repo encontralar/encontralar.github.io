@@ -1,4 +1,4 @@
-// Configuração do tenant. Em produção vem de tenants/<slug>/ no AgroFlow.
+// Configuração do cliente. Em produção vem de tenants/<slug>/.
 export const TENANT = {
   slug: "sitio-fazenda-nova-canaa",
   nome: "Sítio Fazenda Nova Canaã",

@@ -1,6 +1,6 @@
-# apps/loja — Loja do tenant (Next.js)
+# Loja do cliente (Next.js) — na raiz do repo
 
-Loja do cliente final + painel do produtor, com o tema do tenant **Sítio Fazenda Nova Canaã**.
+Loja do cliente final + painel do produtor, com o tema do cliente **Sítio Fazenda Nova Canaã**.
 O design system (tokens, AppBar, BottomNav, cards, checkout) foi adaptado do Encontralar
 (`e-commerce/packages/marketplace`). A paleta vem do logo do sítio: preto, açaí e dourado.
 

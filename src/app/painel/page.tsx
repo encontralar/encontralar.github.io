@@ -41,7 +41,7 @@ export default function Painel() {
           <p className="text-xs font-bold tracking-[0.2em] uppercase text-acai-600">Painel do sítio</p>
           <h1 className="text-2xl font-black">Bom dia, Nova Canaã</h1>
         </div>
-        <Badge variant="ouro">Visão do produtor · AgroFlow</Badge>
+        <Badge variant="ouro">Visão do produtor · Nova Canaã</Badge>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">

@@ -30,7 +30,7 @@ export default function Sidebar() {
       <div className="sidebar-logo">
         <FiPackage size={28} />
         <span>Nova Canaã</span>
-        <small>AgroFlow · CAD Brasília</small>
+        <small>CAD Brasília</small>
       </div>
       <nav className="sidebar-nav">
         {links.map((link) => (
