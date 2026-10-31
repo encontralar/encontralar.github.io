@@ -1,10 +1,25 @@
 import { WebSocketServer } from 'ws';
+import { verifyWsToken } from './auth.js';
 
 /** @type {Set<import('ws').WebSocket>} */
 const clients = new Set();
 
 export function setupWebSocket(server) {
-  const wss = new WebSocketServer({ server });
+  const wss = new WebSocketServer({ noServer: true });
+
+  // Segurança (issue #4): só aceita conexões com token válido
+  // (ws://host/?token=... ou header Authorization: Bearer ...)
+  server.on('upgrade', (req, socket, head) => {
+    if (!verifyWsToken(req)) {
+      console.warn('[ws] conexão WebSocket rejeitada: token ausente ou inválido');
+      socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n');
+      socket.destroy();
+      return;
+    }
+    wss.handleUpgrade(req, socket, head, (ws) => {
+      wss.emit('connection', ws, req);
+    });
+  });
 
   wss.on('connection', (ws) => {
     clients.add(ws);

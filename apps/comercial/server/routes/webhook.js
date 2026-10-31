@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { broadcast } from '../ws.js';
 import { processIncomingMessage } from '../services/bot.js';
 import { sendWhatsAppMessage } from '../services/whatsapp.js';
+import { requireApiAuth } from '../auth.js';
 
 export const webhookRouter = Router();
 
@@ -98,7 +99,7 @@ webhookRouter.post('/', async (req, res) => {
 });
 
 // ─── POST /webhook/send — Send a message from the frontend (agent reply) ─────
-webhookRouter.post('/send', async (req, res) => {
+webhookRouter.post('/send', requireApiAuth, async (req, res) => {
   const { phone, text } = req.body;
 
   if (!phone || !text) {
@@ -130,7 +131,7 @@ webhookRouter.post('/send', async (req, res) => {
 });
 
 // ─── GET /webhook/conversations — List all conversations ─────────────────────
-webhookRouter.get('/conversations', (_req, res) => {
+webhookRouter.get('/conversations', requireApiAuth, (_req, res) => {
   const list = [];
   for (const [phone, conv] of conversations) {
     const lastMsg = conv.messages[conv.messages.length - 1];
@@ -148,7 +149,7 @@ webhookRouter.get('/conversations', (_req, res) => {
 });
 
 // ─── GET /webhook/conversations/:phone — Get messages for a conversation ─────
-webhookRouter.get('/conversations/:phone', (req, res) => {
+webhookRouter.get('/conversations/:phone', requireApiAuth, (req, res) => {
   const conv = conversations.get(req.params.phone);
   if (!conv) return res.json({ name: req.params.phone, messages: [] });
   res.json(conv);

@@ -5,6 +5,7 @@ import './Chat.css';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 const WS_URL = import.meta.env.VITE_WS_URL || 'ws://localhost:3001';
+const API_TOKEN = import.meta.env.VITE_API_TOKEN || '';
 
 function formatTime(ts) {
   if (!ts) return '';
@@ -28,7 +29,9 @@ export default function Chat() {
 
   // Load conversations from API on mount
   useEffect(() => {
-    fetch(`${API_URL}/webhook/conversations`)
+    fetch(`${API_URL}/webhook/conversations`, {
+      headers: { Authorization: `Bearer ${API_TOKEN}` },
+    })
       .then((r) => r.json())
       .then((list) => {
         setContacts(list);
@@ -37,7 +40,9 @@ export default function Chat() {
         }
         // Load messages for each contact
         for (const c of list) {
-          fetch(`${API_URL}/webhook/conversations/${encodeURIComponent(c.phone)}`)
+          fetch(`${API_URL}/webhook/conversations/${encodeURIComponent(c.phone)}`, {
+            headers: { Authorization: `Bearer ${API_TOKEN}` },
+          })
             .then((r) => r.json())
             .then((data) => {
               setMessages((prev) => ({ ...prev, [c.phone]: data.messages || [] }));
@@ -52,7 +57,7 @@ export default function Chat() {
 
   // WebSocket connection with auto-reconnect
   const connectWs = useCallback(() => {
-    const ws = new WebSocket(WS_URL);
+    const ws = new WebSocket(`${WS_URL}?token=${encodeURIComponent(API_TOKEN)}`);
     wsRef.current = ws;
 
     ws.onopen = () => setConnected(true);
@@ -119,7 +124,7 @@ export default function Chat() {
     try {
       await fetch(`${API_URL}/webhook/send`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${API_TOKEN}` },
         body: JSON.stringify({ phone: selectedPhone, text }),
       });
     } catch (err) {
