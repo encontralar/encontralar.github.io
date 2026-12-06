@@ -1,16 +1,16 @@
-// Configuração do cliente. Em produção vem de tenants/<slug>/.
+// Configuração da loja EncontraLar
 export const TENANT = {
-  slug: "sitio-fazenda-nova-canaa",
-  nome: "Sítio Fazenda Nova Canaã",
-  nomeCurto: "Nova Canaã",
-  unidade: "CAD Brasília",
-  endereco: "Estrada do Aeroporto, km 2",
-  whatsapp: "5592900000000", // placeholder: trocar pelo número do sítio
-  pix: "pix@novacanaa.com.br", // placeholder
-  pedidoMinimo: 50,
-  freteGratisAcima: 300,
-  taxaEntrega: 15,
-  prazoEntrega: "até 48h",
+  slug: "encontralar",
+  nome: "EncontraLar",
+  nomeCurto: "EncontraLar",
+  unidade: "Loja Online",
+  endereco: "Encontralar · Brasil",
+  whatsapp: "5511999999999", // placeholder: trocar pelo número da loja
+  pix: "pix@encontralar.com.br", // placeholder
+  pedidoMinimo: 0,
+  freteGratisAcima: 299,
+  taxaEntrega: 19,
+  prazoEntrega: "até 3 dias úteis",
 } as const;
 
 export function linkWhatsApp(texto: string): string {

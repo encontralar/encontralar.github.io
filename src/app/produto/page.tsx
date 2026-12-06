@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { ChevronLeft, Leaf, Calendar, Package, Truck, ShoppingBag, ShieldCheck } from "lucide-react";
+import { ChevronLeft, Leaf, Calendar, Package, Truck, ShoppingBag, ShieldCheck, Tag } from "lucide-react";
 import { getProduto, PRODUTOS } from "@/lib/produtos";
 import { adicionar } from "@/lib/carrinho";
 import { brl, qtdUnidade } from "@/lib/format";

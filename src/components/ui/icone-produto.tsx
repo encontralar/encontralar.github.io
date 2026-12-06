@@ -1,28 +1,27 @@
-import { Grape, IceCreamBowl, Bean, Sprout, CupSoda, Cherry, Citrus, Apple, TreePalm, Nut, Beef, Milk, Leaf, type LucideIcon } from "lucide-react";
+import { Apple, Gamepad2, Laptop, Headphones, Home, Leaf, type LucideIcon } from "lucide-react";
 import type { Categoria } from "@/lib/produtos";
-import type { Raca } from "@/lib/gado";
 
 const POR_PRODUTO: Record<string, LucideIcon> = {
-  "acai-polpa": Grape,
-  "acai-balde": IceCreamBowl,
-  "cacau-amendoa": Bean,
-  cacaui: Sprout,
-  "cupuacu-polpa": CupSoda,
-  tucuma: Cherry,
-  mari: Leaf,
-  manga: Apple,
-  jaca: TreePalm,
-  limao: Citrus,
-  castanha: Nut,
-  "leite-litro": Milk,
-  "leite-galao": Milk,
+  "ps5-slim": Gamepad2,
+  "iphone-15": Apple,
+  "notebook-gamer": Laptop,
+  "fone-sony": Headphones,
+  "smart-tv": Apple,
+  "caixa-jbl": Headphones,
+  "monitor-27": Laptop,
+  "cafeteira": Home,
+  "controle-dualsense": Gamepad2,
+  "mouse-gamer": Laptop,
+  "teclado-mecanico": Laptop,
+  "smartwatch": Apple,
 };
 
 const POR_CATEGORIA: Record<Categoria, LucideIcon> = {
-  "Açaí & Polpas": Grape,
-  "Cacau & Castanhas": Bean,
-  Frutas: Apple,
-  Leite: Milk,
+  "Eletrônicos": Apple,
+  Games: Gamepad2,
+  "Informática": Laptop,
+  Áudio: Headphones,
+  Casa: Home,
 };
 
 export function IconeProduto({ id, size = 20, className }: { id: string; size?: number; className?: string }) {
@@ -33,9 +32,4 @@ export function IconeProduto({ id, size = 20, className }: { id: string; size?: 
 export function IconeCategoria({ categoria, size = 22, className }: { categoria: Categoria; size?: number; className?: string }) {
   const Icon = POR_CATEGORIA[categoria];
   return <Icon size={size} className={className} strokeWidth={1.8} />;
-}
-
-export function IconeRaca({ raca, size = 22, className }: { raca: Raca; size?: number; className?: string }) {
-  const Icon = raca === "Girolando" ? Milk : Beef;
-  return <Icon size={size} className={className} strokeWidth={1.6} />;
 }

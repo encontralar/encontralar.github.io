@@ -6,8 +6,8 @@ import { Rodape } from "@/components/ui/rodape";
 import { Toaster } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
-  title: "Sítio Fazenda Nova Canaã — Açaí, cacau, frutas e gado",
-  description: "Açaí, cacau, cupuaçu, castanha, frutas da estação e gado direto do Sítio Fazenda Nova Canaã.",
+  title: "EncontraLar — Eletrônicos, Games e Informática",
+  description: "PlayStation 5, iPhone, notebooks, fones de ouvido e mais. Entrega rápida, preço justo e estoque real.",
   icons: { icon: "/favicon.png" },
 };
 

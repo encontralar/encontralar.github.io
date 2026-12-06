@@ -2,39 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: "Manrope", "Hanken Grotesk", sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .font-marca {
+    letter-spacing: 0;
+  }
 }
 
-h1, h2, h3, h4 {
-  font-family: "Manrope", "Hanken Grotesk", sans-serif;
-  letter-spacing: -0.02em;
-}
+@layer components {
+  .card-hover-effect {
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+  }
+  .card-hover-effect:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -6px rgba(59, 1, 66, 0.14), 0 2px 6px rgba(59, 1, 66, 0.06);
+    border-color: #e4ccf0;
+  }
+  .card-hover-effect:active {
+    transform: scale(0.985);
+  }
 
-.font-marca {
-  letter-spacing: 0;
-}
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Micro-interação dos cards (herdada do Encontralar) */
-.card-hover-effect {
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
-}
-.card-hover-effect:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px -6px rgba(59, 1, 66, 0.14), 0 2px 6px rgba(59, 1, 66, 0.06);
-  border-color: #e4ccf0;
-}
-.card-hover-effect:active {
-  transform: scale(0.985);
-}
-
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-.texto-ouro {
-  background: linear-gradient(180deg, #fee797 0%, #fbcf48 45%, #dba540 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  .texto-ouro {
+    background: linear-gradient(180deg, #fee797 0%, #fbcf48 45%, #dba540 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }

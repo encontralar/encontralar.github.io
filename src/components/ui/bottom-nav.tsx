@@ -13,7 +13,7 @@ export function BottomNav() {
   const tabs = [...NAV, { label: "Sacola", href: "/carrinho/", icon: ShoppingBag }];
 
   return (
-    <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-linha py-2 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-lg">
+    <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/97 backdrop-blur-lg border-t border-linha py-2 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-2xl">
       <div className="max-w-md mx-auto flex items-center justify-around">
         {tabs.map(({ href, label, icon: Icon }) => {
           const ativo = isAtivo(pathname, href);
@@ -22,15 +22,15 @@ export function BottomNav() {
               key={href}
               href={href}
               className={clsx(
-                "flex flex-col items-center py-1 px-3 rounded-xl transition-all active:scale-90",
-                ativo ? "text-acai-700 font-bold" : "text-cinza"
+                "flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl transition-all duration-200 active:scale-95",
+                ativo ? "text-acai-700 font-bold bg-acai-50" : "text-cinza hover:text-acai-700"
               )}
             >
-              <div className="relative">
-                <Icon size={20} strokeWidth={ativo ? 2.5 : 1.8} />
-                {ativo && <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-ouro-500 rounded-full" />}
+              <div className="relative w-6 h-6 flex items-center justify-center">
+                <Icon size={22} strokeWidth={ativo ? 2.5 : 1.8} />
+                {ativo && <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-ouro-500 rounded-full" />}
               </div>
-              <span className="text-[10px] mt-1">{label}</span>
+              <span className="text-[10px] font-bold">{label}</span>
             </Link>
           );
         })}

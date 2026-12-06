@@ -6,7 +6,7 @@ import { TENANT } from "./tenant";
 
 export type Carrinho = Record<string, number>;
 
-export const carrinhoStore = criarStore<Carrinho>("novacanaa:carrinho", {});
+export const carrinhoStore = criarStore<Carrinho>("encontralar:carrinho", {});
 
 export function adicionar(id: string, qtd = 1) {
   carrinhoStore.set((c) => ({ ...c, [id]: (c[id] ?? 0) + qtd }));
@@ -41,7 +41,7 @@ export function linhas(c: Carrinho): Linha[] {
 export function resumo(c: Carrinho, cupom?: string) {
   const itens = linhas(c);
   const subtotal = itens.reduce((s, l) => s + l.total, 0);
-  const desconto = cupom?.toUpperCase() === "CANAA10" ? subtotal * 0.1 : 0;
+  const desconto = cupom?.toUpperCase() === "LAR10" ? subtotal * 0.1 : 0;
   const frete = subtotal === 0 || subtotal >= TENANT.freteGratisAcima ? 0 : TENANT.taxaEntrega;
   return {
     itens,
