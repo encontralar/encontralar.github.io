@@ -1,0 +1,4 @@
+:HL["/_next/static/chunks/3uhj4hvdvnmw2.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..900&family=Manrope:wght@400..800&family=Playfair+Display:wght@700..900&display=swap","style"]
+1:[["children",{"s":"__PAGE__","h":128}]]
+0:{"b":"5iHT8aJHJVaei656prERc","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
