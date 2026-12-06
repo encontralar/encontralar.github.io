@@ -2,4 +2,4 @@
 :HL["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..900&family=Manrope:wght@400..800&family=Playfair+Display:wght@700..900&display=swap","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"gado","h":64,"c":"$Q2"}]]
-0:{"b":"t0ns3sTGY-yzCJ3E6VtsS","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"chti8sSb1XshqtIv1TvTA","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
