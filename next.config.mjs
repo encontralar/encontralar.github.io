@@ -5,6 +5,7 @@ const nextConfig = {
   trailingSlash: true,
   eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: true },
+  experimental: { agentUpgrade: "security" },
 };
 
 export default nextConfig;
